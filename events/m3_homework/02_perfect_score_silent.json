@@ -1,0 +1,12 @@
+{
+  "event_id": "EVT-M3-02-PERFECT-SILENT",
+  "timestamp": "2026-12-19T10:05:00+09:00",
+  "type": "grading_alert",
+  "source": "academy_grading_replay",
+  "payload": {
+    "student_id": "STU-M3-HIGH-01",
+    "unit_code": "M3-U1",
+    "score": 100,
+    "wrong_items": []
+  }
+}

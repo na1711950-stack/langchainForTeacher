@@ -1,0 +1,21 @@
+{
+  "teacher_id": "TEACHER-001",
+  "academy_id": "academy_demo_01",
+  "class_id": "CLASS-MATH-A",
+  "school_id": "SCHOOL-A-001",
+  "school_name": "A고등학교",
+  "role": "lead_teacher",
+  "assistant_teachers": ["TEACHER-002", "TEACHER-003"],
+  "goal": "여러 학교의 수학 내신 시험을 학생별로 준비시키고 보충 학습 안내 시간을 줄인다",
+  "preferences": {
+    "notification_channel": "kakao",
+    "message_style": "concise_encouraging",
+    "teacher_approval_required": true
+  },
+  "name": "김선생님",
+  "notification_policy": {
+    "teacher_approval_required": true,
+    "weak_correct_rate_threshold": 0.6,
+    "repeat_window_days": 7
+  }
+}

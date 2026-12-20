@@ -1,0 +1,11 @@
+[
+  {
+    "dedupe_key": "MATH-MID-2027-01:STU-001:MATH-FUNC:STUDENT_STUDY_REMINDER:1",
+    "exam_id": "MATH-MID-2027-01",
+    "school_id": "SCHOOL-A-001",
+    "student_id": "STU-001",
+    "unit_id": "MATH-FUNC",
+    "status": "RESOLVED",
+    "sent_at": "2026-12-10T18:00:00+09:00"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "run_id": "RUN-FE65C915",
+    "event_id": "EVT-SCOPE-MATH-MID-2027-01-V1",
+    "canonical_exam_key": "SCHOOL-A-001:수학:2027-01-20:MATH-EQ,MATH-FUNC,MATH-PROB",
+    "decision": "PENDING_LEAD_REVIEW",
+    "references": [
+      "exam_scope.json",
+      "unit_progress.json",
+      "question_catalog.json",
+      "virtual_teachers.json"
+    ],
+    "tool_calls": [
+      "get_exam_scope",
+      "search_drive_exam_materials",
+      "extract_questions_from_material",
+      "match_questions_to_scope",
+      "build_practice_set"
+    ]
+  },
+  {
+    "run_id": "RUN-SILENT-DUPLICATE",
+    "event_id": "EVT-SCOPE-MATH-MID-2027-01-V1-REPLAY",
+    "decision": "SILENT",
+    "blocked_reason": "DUPLICATE_EXAM_SCOPE",
+    "canonical_exam_key": "SCHOOL-A-001:수학:2027-01-20:MATH-EQ,MATH-FUNC,MATH-PROB"
+  }
+]

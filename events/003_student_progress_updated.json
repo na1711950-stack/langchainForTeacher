@@ -1,0 +1,16 @@
+{
+  "event_id": "EVT-PROGRESS-STU-001-PROB-01",
+  "timestamp": "2026-12-13T11:00:00+09:00",
+  "type": "student_attempt_recorded",
+  "source": "local_replay",
+  "payload": {
+    "student_id": "STU-001",
+    "school_id": "SCHOOL-A-001",
+    "exam_id": "MATH-MID-2027-01",
+    "subject": "수학",
+    "unit_id": "MATH-PROB",
+    "attempt_count": 3,
+    "correct_rate": 0.67,
+    "expected_action": "RECHECK_BEFORE_NOTIFY"
+  }
+}

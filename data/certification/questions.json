@@ -1,0 +1,24 @@
+[
+  {
+    "question_id": "Q-001",
+    "concept_id": "DB-NORMALIZATION-01",
+    "subject": "데이터베이스",
+    "question": "정규화에 대한 설명으로 옳은 것은?",
+    "choices": ["중복을 늘린다", "이상 현상을 줄인다", "무조건 성능을 높인다", "테이블을 하나로 합친다"],
+    "answer": 2,
+    "explanation": "정규화는 함수적 종속을 바탕으로 중복과 삽입·삭제·갱신 이상을 줄이는 과정이다.",
+    "difficulty": "medium",
+    "tags": ["정규화", "이상 현상"]
+  },
+  {
+    "question_id": "Q-002",
+    "concept_id": "DB-NORMALIZATION-01",
+    "subject": "데이터베이스",
+    "question": "정규화의 주된 목적에 가장 가까운 것은?",
+    "choices": ["데이터 중복과 이상 현상 감소", "모든 조인의 제거", "무조건적인 조회 속도 향상", "컬럼 수의 최대화"],
+    "answer": 1,
+    "explanation": "정규화는 데이터 구조를 분해해 중복과 이상 현상을 줄이는 데 목적이 있다.",
+    "difficulty": "easy",
+    "tags": ["정규화", "개념 확인"]
+  }
+]

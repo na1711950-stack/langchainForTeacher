@@ -1,0 +1,8 @@
+{
+  "template_code": "ACADEMY_STUDY_REMINDER_01",
+  "channel": "alimtalk",
+  "variables": ["student_name", "exam_name", "unit_name", "study_action", "teacher_name"],
+  "text_example": "#{student_name} 학생, #{exam_name} 범위 중 #{unit_name} 단원을 확인해 주세요. 오늘은 #{study_action}을 추천합니다. - #{teacher_name}",
+  "requires_teacher_approval": true,
+  "mode": "mock"
+}

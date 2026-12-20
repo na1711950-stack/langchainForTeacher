@@ -1,0 +1,18 @@
+[
+  {
+    "persona_id": "buyer_demo_01",
+    "role": "fashion_buyer",
+    "season_focus": "FW26",
+    "target_customer": "20대 후반 미니멀 오피스룩 여성",
+    "preferences": {
+      "approval_limit_krw": 3000000,
+      "alert_channel": "local_notification",
+      "alert_on": ["cost_change", "spec_change", "delivery_change", "budget_exceeded"],
+      "ignore_cost_delta_krw": 50000,
+      "delivery_delay_days": 2,
+      "quantity_change_pct": 10,
+      "notify_warning": true,
+      "sample_rework_requires_approval": true
+    }
+  }
+]

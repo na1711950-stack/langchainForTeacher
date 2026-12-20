@@ -1,0 +1,19 @@
+{
+  "event_id": "EVT-DRIVE-FILE-001-REV-003",
+  "timestamp": "2026-12-13T13:00:00+09:00",
+  "type": "drive_exam_material_uploaded",
+  "source": "google_drive_replay",
+  "payload": {
+    "file_id": "DRIVE-FILE-001",
+    "revision_id": "REV-003",
+    "school_id": "SCHOOL-A-001",
+    "year": 2026,
+    "term": "2학기",
+    "exam_type": "중간고사",
+    "subject": "수학",
+    "material_type": "past_exam",
+    "uploaded_by": "TEACHER-002",
+    "uploader_role": "assistant_teacher",
+    "expected_action": "PENDING_LEAD_TEACHER_REVIEW"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "M3-EVT-M3-03-CARELESS-SILENT",
+  "event_id": "EVT-M3-03-CARELESS-SILENT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-HIGH-01",
+  "unit_code": "M3-U1",
+  "stage": "AGENT_DECISION",
+  "llm_called": true,
+  "langsmith_tracing": "false",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U1"
+      },
+      "result_sha256": "878421c491c247d1f87942f3bcc2784a08a8e88b72299f77118573cd06fafdd1"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-HIGH-01"
+      },
+      "result_sha256": "5df3836bd41165125b6609df55e0701d00e2b9a7d9e411ab26c1fe82746be34d"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "SILENT",
+    "hold_or_silent_reason": "",
+    "citations": []
+  },
+  "raw_response": "[분석 결과]\n- **학생 정보**: STU-M3-HIGH-01 (상반, 목표: 내신 1등급)\n- **단원**: M3-U1 (제곱근과 실수)\n- **성적 및 오답**: 점수 95점, 오답 문항 1개 (question_no: 2, concept_tag: \"근호_부호실수\")\n- **교사 정책 (Careless Ignore Policy)**: `careless_ignore_min_accuracy: 0.9` (현재 정확도 0.95이므로 90% 이상 고득점자의 단순 실수 문항에 해당)\n\n[판정]\n현재 학생은 상반 소속으로 95점(정확도 0.95)을 기록하였으며, 오답 문항(2번, 근호_부호실수)은 단순 부주의에 의한 실수로 판단됩니다. 교사 정책에 따라 정확도가 기준치(0.9) 이상인 고득점자의 단순 실수형 오답은 추가 보충 숙제를 부여하지 않고 SILENT(조용히 기록 유지) 처리합니다.\n\n**결정: SILENT** (불필요한 과도한 숙제 부여 방지 및 학생 자율 오답 확인 유도)",
+  "timestamp": "2026-12-19T08:46:36.676383+00:00"
+}

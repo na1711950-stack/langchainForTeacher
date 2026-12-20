@@ -1,0 +1,14 @@
+{
+  "event_id": "EVT-TEACHER-SCOPE-REQUEST-001",
+  "timestamp": "2026-12-13T12:05:00+09:00",
+  "type": "teacher_manual_request",
+  "source": "teacher_console_replay",
+  "payload": {
+    "teacher_id": "TEACHER-001",
+    "school_id": "SCHOOL-A-001",
+    "exam_id": "MATH-MID-2027-01",
+    "subject": "수학",
+    "request": "A고등학교 내신 시험범위 기준으로 학생별 안내 초안을 준비해줘",
+    "expected_action": "PREPARE_STUDENT_KAKAO_DRAFTS"
+  }
+}

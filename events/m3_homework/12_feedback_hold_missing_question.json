@@ -1,0 +1,12 @@
+{
+  "event_id": "EVT-M3-12-HOLD-MISSING-Q",
+  "timestamp": "2026-12-19T10:55:00+09:00",
+  "type": "student_feedback_submitted",
+  "source": "student_feedback_replay",
+  "payload": {
+    "student_id": "STU-M3-MID-01",
+    "unit_code": "M3-U4",
+    "feedback": "too_hard",
+    "comment": "선생님 이거 너무 어려워요"
+  }
+}

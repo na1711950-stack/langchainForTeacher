@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-M3-08-HOLD-FLOOR",
+  "timestamp": "2026-12-19T10:35:00+09:00",
+  "type": "student_feedback_submitted",
+  "source": "student_feedback_replay",
+  "payload": {
+    "student_id": "STU-M3-LOW-01",
+    "unit_code": "M3-U4",
+    "question_id": "M3H-U4-E01",
+    "feedback": "too_hard",
+    "comment": "개념 문제도 너무 어렵고 못 풀겠어요"
+  }
+}

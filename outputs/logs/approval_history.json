@@ -1,0 +1,20 @@
+[
+  {
+    "plan_id": "PLAN-MATH-MID-2027-01-1",
+    "action": "reject",
+    "actor": "lead_teacher",
+    "at": "2026-12-13T13:06:24.893629+00:00"
+  },
+  {
+    "plan_id": "PLAN-MATH-MID-2027-01-1",
+    "action": "cancel",
+    "actor": "lead_teacher",
+    "at": "2026-12-13T13:27:25.635404+00:00"
+  },
+  {
+    "plan_id": "PLAN-MATH-MID-2027-01-1",
+    "action": "cancel",
+    "actor": "lead_teacher",
+    "at": "2026-12-13T13:28:24.208767+00:00"
+  }
+]

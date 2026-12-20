@@ -1,0 +1,84 @@
+{
+  "run_id": "M3-EVT-M3-07-TOO-HARD-FEEDBACK",
+  "event_id": "EVT-M3-07-TOO-HARD-FEEDBACK",
+  "event_type": "student_feedback_submitted",
+  "student_id": "STU-M3-MID-01",
+  "unit_code": "M3-U4",
+  "stage": "HITL_INTERRUPT",
+  "decision": "AWAITING_APPROVAL",
+  "llm_called": true,
+  "langsmith_tracing": "false",
+  "server_validation": {
+    "status": "PASS",
+    "failed_checks": [],
+    "checks": [
+      {
+        "check": "read_tools_called_first",
+        "ok": true
+      },
+      {
+        "check": "curriculum_2026_m3_unit",
+        "ok": true
+      },
+      {
+        "check": "problem_count_within_rule_limit",
+        "ok": true,
+        "max_allowed": 2
+      },
+      {
+        "check": "type_weights_valid",
+        "ok": true,
+        "type_weights": {
+          "objective": 2,
+          "constructed": 1
+        }
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U4"
+      },
+      "result_sha256": "cb973504f9f310d7c65ea9b0989097f054cf17c64238866f643d0f8474c07c27"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-MID-01"
+      },
+      "result_sha256": "5d049582892cec15b35ac03c9caa46f83710361e3399fa08bf9b994235a5dea3"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U4",
+        "target_difficulty": "medium",
+        "target_category": "기본"
+      },
+      "result_sha256": "1bafef932c6886ac8ee274b2cbb2ed9b2fb176a32f861da30a6e13885216440c"
+    }
+  ],
+  "proposed_assignment": {
+    "unit_code": "M3-U4",
+    "problem_count": 2,
+    "problems_markdown": "### [중반 보완 · 기본] 가상학생 서연 맞춤형 숙제 (M3-U4 이차함수와 그래프)\n- **교육과정 기준**: 2026년 중3 수학 (2015 개정 교육과정)\n- **개인 목표**: 이차방정식 풀이 실수를 줄여 안정적인 85점 이상 달성\n- **출제 전략**: 중반 · 유형=기본(medium) · 선수개념 복습=미포함 · 유형 비중=(객관식/단답형 2 : 서술형 1)\n- **설명 노트**: 기존 설명 방식 유지(단계별 힌트(절차 분해))\n\n#### 문제\n1. **[M3-U4 · 기본 · medium · 축의_방정식]** 이차함수 y = x² - 6x + 5를 y = a(x - p)² + q 꼴로 고치고, 꼭짓점의 좌표를 구하시오.\n   - *단계 힌트*: x² - 6x 뒤에 (-6/2)² = 9를 더하고 빼서 완전제곱식을 만드세요.\n2. **[M3-U4 · 응용 · hard · 꼭짓점_평행이동]** 이차함수 y = -2x² + 8x - 3의 그래프를 x축 방향으로 m만큼, y축 방향으로 n만큼 평행이동했더니 꼭짓점이 (5, 2)가 되었다. m, n의 값을 구하고 과정을 서술하시오.\n   - *단계 닉트*: 먼저 원래 이차함수의 꼭짓점을 표준형으로 변환해 구한 뒤 평행이동량을 비교하세요.\n\n#### 정답 및 해설 (강사 확인용)\n1. **정답**: `y = (x - 3)² - 4, 꼭짓점 (3, -4)` — (x² - 6x + 9) - 9 + 5 = (x - 3)² - 4\n2. **정답**: `m = 3, n = -3` — y = -2(x - 2)² + 5이므로 원래 꼭짓점은 (2, 5). (2+m, 5+n)=(5, 2)에서 m=3, n=-3.",
+    "student_id": "STU-M3-MID-01",
+    "is_difficulty_calibration": true,
+    "include_prerequisite": false,
+    "difficulty_rationale": "중반 학생(STU-M3-MID-01)이 M3-U4(이차함수와 그래프) '이차함수 평행이동' 문항(M3H-U4-M01)에서 'too_hard' 피드백을 제출하였습니다. 중반 트랙 기본 난이도(medium) 및 단계별 힌트 제공 정책에 맞춰 평행이동 및 꼭짓점 개념 보완용 기본/응용 혼합 2문항을 구성하였습니다.",
+    "target_category": "기본",
+    "target_difficulty": "medium",
+    "rationale": "학생(STU-M3-MID-01)의 이차함수 평행이동 난이도 피드백('too_hard', 문항 M3H-U4-M01) 반영, 중반 맞춤형 기본 난이도 보완 숙제(2문항) 생성 및 강사 승인 요청",
+    "title": "[중반 보완 · 기본] 가상학생 서연 - 이차함수와 그래프 맞춤 숙제 (2문항)"
+  },
+  "audit_reasoning": {
+    "why_intervened_or_silent": "학생(STU-M3-MID-01)의 이차함수 평행이동 난이도 피드백('too_hard', 문항 M3H-U4-M01) 반영, 중반 맞춤형 기본 난이도 보완 숙제(2문항) 생성 및 강사 승인 요청",
+    "difficulty_rationale": "중반 학생(STU-M3-MID-01)이 M3-U4(이차함수와 그래프) '이차함수 평행이동' 문항(M3H-U4-M01)에서 'too_hard' 피드백을 제출하였습니다. 중반 트랙 기본 난이도(medium) 및 단계별 힌트 제공 정책에 맞춰 평행이동 및 꼭짓점 개념 보완용 기본/응용 혼합 2문항을 구성하였습니다.",
+    "control_status": "AWAITING_APPROVAL_DRAFT_ONLY",
+    "hold_or_silent_reason": "강사 승인 대기 중 (메일·카카오톡·Drive 초안만 생성됨)"
+  },
+  "timestamp": "2026-12-19T08:47:38.745051+00:00"
+}

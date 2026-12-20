@@ -1,0 +1,44 @@
+{
+  "style_id": "FW26-COAT-001",
+  "style_name": "Light Wool Blend Coat",
+  "brand": "브랜드A",
+  "season": "FW26",
+  "category": "outerwear",
+  "work_order": {
+    "style_number": "FW26-COAT-001",
+    "production_stage": "2차 샘플",
+    "issue_date": "2026-12-13",
+    "due_date": "2026-08-15",
+    "factory": "협력공장A",
+    "owner": "MD_01",
+    "fabric": [{"part": "겉감", "name": "울 혼방", "composition": "울 60% 폴리에스터 40%", "width_cm": 150, "color": "BLACK", "consumption_m": 2.4}],
+    "trims": [{"item": "앞 단추", "spec": "20mm 금속 단추", "color": "BLACK", "quantity": 5}, {"item": "케어라벨", "spec": "브랜드A 세탁라벨", "quantity": 1}],
+    "size_spec": {"base_size": "M", "unit": "cm", "tolerance_cm": 0.5, "points": {"chest_width": 57, "body_length": 74, "sleeve_length": 61}},
+    "color_size_quantity": [{"color": "BLACK", "size": "M", "quantity": 120}],
+    "sewing_notes": ["어깨선 봉제 후 다림질", "소매 끝단 스티치 간격 일정하게 유지"],
+    "label_packaging": "케어라벨 부착 후 개별 폴리백 포장"
+  },
+  "labels": {
+    "color": "black",
+    "fit": "regular",
+    "material": "wool_blend"
+  },
+  "variants": [
+    {"sku_id": "FW26-COAT-001-BLK-M", "gtin": "8800000000012", "color": "black", "size": "M"}
+  ],
+  "baseline": {
+    "document_version": "v1",
+    "unit_cost_krw": 68000,
+    "approval_limit_krw": 3000000,
+    "delivery_date": "2026-08-15"
+  },
+  "sample_review": {
+    "stage": "fit_sample_2",
+    "fit_comments": ["소매기장 +1cm 수정", "어깨 여유분 축소"],
+    "approved": false
+  },
+  "history": {
+    "processed_event_ids": [],
+    "resolved_requests": {}
+  }
+}

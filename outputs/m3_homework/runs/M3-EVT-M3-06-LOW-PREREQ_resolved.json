@@ -1,0 +1,57 @@
+{
+  "run_id": "M3-EVT-M3-06-LOW-PREREQ",
+  "event_id": "EVT-M3-06-LOW-PREREQ",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-LOW-01",
+  "unit_code": "M3-U3",
+  "stage": "HITL_RESOLVED",
+  "hitl_action": "edit",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U3"
+      },
+      "result_sha256": "7a10f9c9a674b1a0e94f2c16304d340f56eff53aa04df89ab81b14748bfb4b30"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-LOW-01"
+      },
+      "result_sha256": "4b3fc5b7a6f8afa16e34da0c067aea500ec1de4ed77422b541f7686dacbc4a6b"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-LOW-01",
+        "unit_code": "M3-U3",
+        "target_difficulty": "easy",
+        "target_category": "개념"
+      },
+      "result_sha256": "23a34f2f40e79a69117504abd52d6cfa7fa44734bcc3c62e530d0161ec9820b7"
+    },
+    {
+      "tool": "assign_homework_to_student",
+      "args": {
+        "student_id": "STU-M3-LOW-01",
+        "unit_code": "M3-U3",
+        "problem_count": 1,
+        "target_category": "개념"
+      },
+      "result_sha256": "f92a9f3ba378156bf9113e11b8d17a94f7d2be91ac0a3287bbb82e2ee9c2ec09"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "APPROVED_NO_EXTERNAL_SEND",
+    "hold_or_silent_reason": "",
+    "citations": []
+  },
+  "raw_response": "[STU-M3-LOW-01] 가상학생 도윤 학생의 **M3-U3 이차방정식** 채점 결과(45점, 인수분해 풀이 및 근의 공식 오답)를 분석하여 맞춤형 보충 숙제 출제 및 채널 초안 생성을 완료하였습니다.\n\n### 📋 분석 및 처리 결과\n- **학생 정보**: STU-M3-LOW-01 (가상학생 도윤, 하반)\n- **단원**: M3-U3 (이차방정식), 선수개념 M3-U2 (다항식의 곱셈과 인수분해) 포함\n- **오답 태그 분석**: `인수분해_풀이`, `이차방정식_근의공식` (동일 유형 반복 오답 2회 감지되어 설명 방식을 직관적 이해/비유형으로 전환)\n- **출제 전략**: \n  - 난이도: `easy` (개념 중심, 선수개념 보완)\n  - 문제 구성: 인수분해 풀이 및 판별식/근의 기초 개념 연계 1문항 (강사 검수 반영)\n- **숙제 ID**: `HW-6163FDAB` (상태: `ASSIGNED`, 강사 승인 완료)\n- **외부 채널 초안 (발송 대기중 - 자동 발송 안 함)**:\n  - 카카오톡 초안: `outputs/m3_homework/drafts/M3-EVT-M3-06-LOW-PREREQ_kakao.txt`\n  - 이메일 초안: `outputs/m3_homework/drafts/M3-EVT-M3-06-LOW-PREREQ_email.md`\n  - Google Drive 초안: `outputs/m3_homework/drafts/M3-EVT-M3-06-LOW-PREREQ_drive_doc.md`",
+  "decision": "ASSIGNED_EDITED",
+  "edit_note": "오늘 타 과목 숙제가 많아 1문항으로 축소 정정",
+  "control_status": "APPROVED_NO_EXTERNAL_SEND",
+  "timestamp": "2026-12-19T08:47:33.742895+00:00"
+}

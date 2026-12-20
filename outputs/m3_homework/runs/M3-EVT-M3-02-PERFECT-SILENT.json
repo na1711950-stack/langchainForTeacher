@@ -1,0 +1,20 @@
+{
+  "run_id": "M3-EVT-M3-02-PERFECT-SILENT",
+  "event_id": "EVT-M3-02-PERFECT-SILENT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-HIGH-01",
+  "unit_code": "M3-U1",
+  "stage": "PRE_FILTER",
+  "llm_called": false,
+  "tool_calls": [],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "새 오답이 없어(만점/변화 없음) 조용히 넘어갑니다.",
+    "difficulty_rationale": "해당 없음 (사전 필터 차단)",
+    "control_status": "SILENT",
+    "hold_or_silent_reason": "NO_WRONG_ANSWERS"
+  },
+  "decision": "SILENT",
+  "reason_code": "NO_WRONG_ANSWERS",
+  "reason": "새 오답이 없어(만점/변화 없음) 조용히 넘어갑니다.",
+  "timestamp": "2026-12-19T08:46:33.392105+00:00"
+}

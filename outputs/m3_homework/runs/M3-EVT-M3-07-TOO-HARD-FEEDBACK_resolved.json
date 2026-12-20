@@ -1,0 +1,56 @@
+{
+  "run_id": "M3-EVT-M3-07-TOO-HARD-FEEDBACK",
+  "event_id": "EVT-M3-07-TOO-HARD-FEEDBACK",
+  "event_type": "student_feedback_submitted",
+  "student_id": "STU-M3-MID-01",
+  "unit_code": "M3-U4",
+  "stage": "HITL_RESOLVED",
+  "hitl_action": "approve",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U4"
+      },
+      "result_sha256": "cb973504f9f310d7c65ea9b0989097f054cf17c64238866f643d0f8474c07c27"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-MID-01"
+      },
+      "result_sha256": "5d049582892cec15b35ac03c9caa46f83710361e3399fa08bf9b994235a5dea3"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U4",
+        "target_difficulty": "medium",
+        "target_category": "기본"
+      },
+      "result_sha256": "1bafef932c6886ac8ee274b2cbb2ed9b2fb176a32f861da30a6e13885216440c"
+    },
+    {
+      "tool": "assign_homework_to_student",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U4",
+        "problem_count": 2,
+        "target_category": "기본"
+      },
+      "result_sha256": "9175e9ee941ab99bdf78514d02b1bf780a719abc12027aca5ac126e239ecb4c7"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "APPROVED_NO_EXTERNAL_SEND",
+    "hold_or_silent_reason": "",
+    "citations": []
+  },
+  "raw_response": "[학생 피드백 처리 결과 보고]\n\n- **학생 정보**: STU-M3-MID-01 (가상학생 서연, 중반)\n- **단원 코드**: M3-U4 (이차함수와 그래프)\n- **피드백 내용**: 문항 `M3H-U4-M01`에 대해 `too_hard` (\"이차함수 평행이동 문제가 너무 어려워요\") 제출\n\n---\n\n### [처리 내용 및 조치]\n1. **커리큘럼 및 프로필 확인**: \n   - 2026년 중3 수학(2015 개정) M3-U4 단원 및 학생 프로필을 조회하여 중반 트랙 전략(`중`: target_category='기본', target_difficulty='medium')을 확인했습니다.\n2. **맞춤형 문제 생성 및 난이도 캘리브레이션**:\n   - 학생이 어려움을 느낀 평행이동 및 꼭짓점 개념을 차근차근 다질 수 있도록 단계별 힌트가 포함된 **기본 난이도 중심의 맞춤형 숙제 2문항**(`HW-CDB2C3DD`)을 기획·초안 작성하였습니다.\n3. **숙제 배정 및 채널 초안 생성 완료**:\n   - `assign_homework_to_student` 툴을 통해 숙제를 등록하였습니다.\n   - 카카오톡, 이메일, Google Drive 외부 채널 초안은 정책에 따라 **발송하지 않고 초안 상태로만 준비**되었습니다.",
+  "decision": "ASSIGNED",
+  "control_status": "APPROVED_NO_EXTERNAL_SEND",
+  "timestamp": "2026-12-19T08:47:40.403251+00:00"
+}

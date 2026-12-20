@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-STUDENT-SCOPE-REQUEST-001",
+  "timestamp": "2026-12-13T12:00:00+09:00",
+  "type": "student_manual_request",
+  "source": "student_chat_replay",
+  "payload": {
+    "student_id": "STU-001",
+    "school_id": "SCHOOL-A-001",
+    "subject": "수학",
+    "message": "선생님, 이번 수학 시험 범위가 함수랑 확률 맞나요?",
+    "expected_action": "HOLD_UNTIL_SCOPE_CONFIRMED"
+  }
+}

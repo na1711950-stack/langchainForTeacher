@@ -1,0 +1,15 @@
+{
+  "event_id": "EVT-M3-05-HIGH-REJECT",
+  "timestamp": "2026-12-19T10:20:00+09:00",
+  "type": "grading_alert",
+  "source": "academy_grading_replay",
+  "payload": {
+    "student_id": "STU-M3-HIGH-01",
+    "unit_code": "M3-U4",
+    "score": 65,
+    "wrong_items": [
+      {"question_no": 8, "concept_tag": "꼭짓점_평행이동"},
+      {"question_no": 10, "concept_tag": "최댓값_범위"}
+    ]
+  }
+}

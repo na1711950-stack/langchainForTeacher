@@ -1,0 +1,35 @@
+{
+  "exam_id": "MATH-MID-2027-01",
+  "school_id": "SCHOOL-A-001",
+  "subject": "수학",
+  "questions": [
+    {
+      "question_id": "DRIVE-Q-101",
+      "origin": "past_question",
+      "material_id": "DRIVE-FILE-001",
+      "source_ref": "DRIVE-FILE-001#page=3",
+      "school_id": "SCHOOL-A-001",
+      "year": 2026,
+      "exam_type": "중간고사",
+      "unit_id": "MATH-FUNC",
+      "difficulty": "중",
+      "answer_verified": true,
+      "scope_verified": true,
+      "status": "APPROVED_SOURCE"
+    },
+    {
+      "question_id": "GEN-Q-201",
+      "origin": "derived_question",
+      "derived_from": ["DRIVE-Q-101"],
+      "source_ref": "DRIVE-FILE-001#page=3",
+      "school_id": "SCHOOL-A-001",
+      "exam_id": "MATH-MID-2027-01",
+      "unit_id": "MATH-FUNC",
+      "difficulty": "중상",
+      "answer_verified": false,
+      "scope_verified": false,
+      "status": "PENDING_LEAD_REVIEW",
+      "label": "GENERATED_DERIVED"
+    }
+  ]
+}

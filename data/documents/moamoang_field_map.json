@@ -1,0 +1,24 @@
+{
+  "baseline_source": {
+    "name": "모아멍 의류 작업지시서 양식",
+    "url": "https://moamoang.co.kr/garment-work-order/",
+    "usage": "국내형 필드 구조 참고 및 자체 합성 PDF 생성",
+    "restriction": "모아멍이 정한 이용조건을 확인하고 원본 양식 자체를 재배포하지 않음"
+  },
+  "field_mapping": {
+    "brand": "브랜드",
+    "style_number": "품번",
+    "style_name": "품명",
+    "season": "시즌",
+    "production_stage": "샘플/메인 생산 구분",
+    "issue_date": "작성일",
+    "due_date": "납기",
+    "factory": "공장",
+    "fabric": "원단",
+    "trims": "부자재",
+    "size_spec": "사이즈 스펙",
+    "color_size_quantity": "컬러·사이즈별 수량",
+    "sewing_notes": "봉제 사양·주의사항",
+    "label_packaging": "라벨·포장"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"student_id": "STU-001", "unit_id": "MATH-FUNC", "attempt_count": 5, "correct_rate": 0.4, "last_studied_at": "2026-12-10", "status": "WEAK"},
+  {"student_id": "STU-001", "unit_id": "MATH-EQ", "attempt_count": 4, "correct_rate": 0.75, "last_studied_at": "2026-12-11", "status": "IN_PROGRESS"},
+  {"student_id": "STU-001", "unit_id": "MATH-PROB", "attempt_count": 0, "correct_rate": null, "last_studied_at": null, "status": "NOT_STARTED"},
+  {"student_id": "STU-002", "unit_id": "MATH-FUNC", "attempt_count": 6, "correct_rate": 0.83, "last_studied_at": "2026-12-12", "status": "MASTERED"},
+  {"student_id": "STU-002", "unit_id": "MATH-EQ", "attempt_count": 0, "correct_rate": null, "last_studied_at": null, "status": "NOT_STARTED"},
+  {"student_id": "STU-002", "unit_id": "MATH-PROB", "attempt_count": 3, "correct_rate": 0.67, "last_studied_at": "2026-12-09", "status": "IN_PROGRESS"}
+]

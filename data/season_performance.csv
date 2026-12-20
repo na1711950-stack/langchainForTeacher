@@ -1,0 +1,2 @@
+style_id,season,channel,order_qty,unit_cost,retail_price,sold_qty,on_hand_qty,sell_through_rate,weeks_of_supply,markdown_rate,gross_margin_rate,return_rate,return_reason
+FW26-COAT-001,25FW,online,1200,68000,189000,984,216,0.82,4.2,0.10,0.58,0.18,fabric_heavy

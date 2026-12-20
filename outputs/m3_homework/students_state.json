@@ -1,0 +1,208 @@
+[
+  {
+    "student_id": "STU-M3-HIGH-01",
+    "alias": "가상학생 민재",
+    "school_id": "SCH-A",
+    "school_name": "가상 A중학교",
+    "grade": 3,
+    "track": "상",
+    "goal": "내신 1등급을 위한 이차방정식·이차함수 심화 응용 완성",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "challenge_extension",
+      "include_prerequisite_review": false
+    },
+    "unit_stats": {
+      "M3-U1": {
+        "accuracy": 0.95,
+        "wrong_streak": 0,
+        "recent_wrong_tags": []
+      },
+      "M3-U2": {
+        "accuracy": 0.92,
+        "wrong_streak": 0,
+        "recent_wrong_tags": []
+      },
+      "M3-U3": {
+        "accuracy": 0.85,
+        "wrong_streak": 1,
+        "recent_wrong_tags": [
+          "판별식_부호"
+        ]
+      },
+      "M3-U4": {
+        "accuracy": 0.62,
+        "wrong_streak": 2,
+        "recent_wrong_tags": [
+          "꼭짓점_평행이동",
+          "최댓값_범위"
+        ]
+      }
+    },
+    "active_homeworks": [
+      {
+        "homework_id": "HW-3B567ED6",
+        "unit_code": "M3-U4",
+        "title": "[상반 보웜 · 응용] 가상학생 민재 - 이차함수와 그래프 맞춤 숙제 (1문항)",
+        "target_difficulty": "hard",
+        "target_category": "응용",
+        "problem_count": 1,
+        "status": "PENDING",
+        "assigned_at": "2026-12-19T08:46:49.144028+00:00",
+        "artifact_path": "C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\assigned\\HW-3B567ED6_STU-M3-HIGH-01.md"
+      }
+    ],
+    "learned_rules": [
+      {
+        "rule_id": "LR-436611",
+        "source": "teacher_rejection",
+        "rule": "내신 직전이라 객관식/단답형 비중을 높이고(3:1) 1문항 핵심만 출제하세요",
+        "type_weights": {
+          "objective": 3,
+          "constructed": 1
+        },
+        "max_count": 1
+      }
+    ]
+  },
+  {
+    "student_id": "STU-M3-MID-01",
+    "alias": "가상학생 서연",
+    "school_id": "SCH-B",
+    "school_name": "가상 B중학교",
+    "grade": 3,
+    "track": "중",
+    "goal": "이차방정식 풀이 실수를 줄여 안정적인 85점 이상 달성",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "step_by_step_hint",
+      "include_prerequisite_review": false
+    },
+    "unit_stats": {
+      "M3-U1": {
+        "accuracy": 0.92,
+        "wrong_streak": 0,
+        "recent_wrong_tags": []
+      },
+      "M3-U2": {
+        "accuracy": 0.78,
+        "wrong_streak": 1,
+        "recent_wrong_tags": [
+          "대각선_인수분해"
+        ]
+      },
+      "M3-U3": {
+        "accuracy": 0.55,
+        "wrong_streak": 2,
+        "recent_wrong_tags": [
+          "인수분해_풀이",
+          "이차방정식_근의공식"
+        ]
+      },
+      "M3-U4": {
+        "accuracy": 0.65,
+        "wrong_streak": 1,
+        "recent_wrong_tags": [
+          "축의_방정식"
+        ],
+        "difficulty_override": {
+          "target_difficulty": "medium",
+          "target_category": "기본",
+          "include_prerequisite": false,
+          "reason": "중반 학생(STU-M3-MID-01)이 M3-U4(이차함수와 그래프) '이차함수 평행이동' 문항(M3H-U4-M01)에서 'too_hard' 피드백을 제출하였습니다. 중반 트랙 기본 난이도(medium) 및 단계별 힌트 제공 정책에 맞춰 평행이동 및 꼭짓점 개념 보완용 기본/응용 혼합 2문항을 구성하였습니다.",
+          "updated_at": "2026-12-19T08:47:38.758560+00:00"
+        }
+      }
+    },
+    "active_homeworks": [
+      {
+        "homework_id": "HW-10F9B7DE",
+        "unit_code": "M3-U3",
+        "title": "[중반 보완 · 기본] 가상학생 서연 - 이차방정식 맞춤 숙제 (2문항)",
+        "target_difficulty": "medium",
+        "target_category": "기본",
+        "problem_count": 2,
+        "status": "PENDING",
+        "assigned_at": "2026-12-19T08:46:31.265922+00:00",
+        "artifact_path": "C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\assigned\\HW-10F9B7DE_STU-M3-MID-01.md"
+      },
+      {
+        "homework_id": "HW-CDB2C3DD",
+        "unit_code": "M3-U4",
+        "title": "[중반 보완 · 기본] 가상학생 서연 - 이차함수와 그래프 맞춤 숙제 (2문항)",
+        "target_difficulty": "medium",
+        "target_category": "기본",
+        "problem_count": 2,
+        "status": "PENDING",
+        "assigned_at": "2026-12-19T08:47:38.758560+00:00",
+        "artifact_path": "C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\assigned\\HW-CDB2C3DD_STU-M3-MID-01.md"
+      }
+    ],
+    "learned_rules": []
+  },
+  {
+    "student_id": "STU-M3-LOW-01",
+    "alias": "가상학생 도윤",
+    "school_id": "SCH-A",
+    "school_name": "가상 A중학교",
+    "grade": 3,
+    "track": "하",
+    "goal": "기초 인수분해부터 다시 다져 이차방정식·이차함수 기본 문항 풀기",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "prerequisite_scaffold",
+      "include_prerequisite_review": true
+    },
+    "unit_stats": {
+      "M3-U1": {
+        "accuracy": 0.65,
+        "wrong_streak": 1,
+        "recent_wrong_tags": [
+          "근호_계산"
+        ]
+      },
+      "M3-U2": {
+        "accuracy": 0.45,
+        "wrong_streak": 3,
+        "recent_wrong_tags": [
+          "인수분해_공통인수",
+          "이차식_인수분해"
+        ]
+      },
+      "M3-U3": {
+        "accuracy": 0.4,
+        "wrong_streak": 2,
+        "recent_wrong_tags": [
+          "인수분해_풀이"
+        ]
+      },
+      "M3-U4": {
+        "accuracy": 0.5,
+        "wrong_streak": 2,
+        "recent_wrong_tags": [
+          "꼭짓점_좌표"
+        ]
+      }
+    },
+    "active_homeworks": [
+      {
+        "homework_id": "HW-INIT-001",
+        "unit_code": "M3-U2",
+        "status": "PENDING",
+        "assigned_at": "2026-12-18T18:00:00+09:00"
+      },
+      {
+        "homework_id": "HW-6163FDAB",
+        "unit_code": "M3-U3",
+        "title": "[하반 보완·강사수정] 가상학생 도윤 - 이차방정식 기초 + 인수분해 복습",
+        "target_difficulty": "easy",
+        "target_category": "개념",
+        "problem_count": 1,
+        "status": "PENDING",
+        "assigned_at": "2026-12-19T08:47:31.862014+00:00",
+        "artifact_path": "C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\assigned\\HW-6163FDAB_STU-M3-LOW-01.md"
+      }
+    ],
+    "learned_rules": []
+  }
+]

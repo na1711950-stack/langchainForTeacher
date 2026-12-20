@@ -1,0 +1,18 @@
+[
+  {
+    "teacher_id": "TEACHER-002",
+    "name": "이선생님",
+    "role": "past_exam_curator",
+    "skills": ["기출 수집", "범위 매칭", "출처 정리"],
+    "daily_capacity": 3,
+    "available_weekdays": [1, 2, 3, 4, 5]
+  },
+  {
+    "teacher_id": "TEACHER-003",
+    "name": "박선생님",
+    "role": "derived_question_creator",
+    "skills": ["기출 변형", "예상문제 생성", "정답·해설 초안"],
+    "daily_capacity": 3,
+    "available_weekdays": [1, 2, 3, 4, 5]
+  }
+]

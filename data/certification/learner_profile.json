@@ -1,0 +1,12 @@
+{
+  "user_id": "learner_demo_01",
+  "exam": "정보처리기사 필기",
+  "exam_date": "2027-03-01",
+  "daily_limit_minutes": 30,
+  "preferred_explanation_style": "example_first",
+  "mastery_threshold": 0.8,
+  "preferences": {
+    "avoid_repeat_review_days": 2,
+    "notify_on_repeated_wrong": true
+  }
+}

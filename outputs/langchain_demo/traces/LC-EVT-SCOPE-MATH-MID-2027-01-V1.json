@@ -1,0 +1,183 @@
+{
+  "run_id": "LC-EVT-SCOPE-MATH-MID-2027-01-V1",
+  "agent": "ClassPulseDeepAgent",
+  "execution_mode": "langchain_tool_replay",
+  "decision": "PENDING_LEAD_REVIEW",
+  "tool_calls": [
+    {
+      "tool": "get_exam_scope",
+      "args": {
+        "exam_id": "MATH-MID-2027-01"
+      },
+      "result_summary": {
+        "type": "object",
+        "keys": [
+          "class_id",
+          "exam_date",
+          "exam_id",
+          "school_id",
+          "school_name",
+          "scope_units",
+          "scope_version",
+          "subject"
+        ]
+      }
+    },
+    {
+      "tool": "search_drive_exam_materials",
+      "args": {
+        "school_id": "SCHOOL-A-001",
+        "subject": "수학"
+      },
+      "result_summary": {
+        "type": "list",
+        "count": 1
+      }
+    },
+    {
+      "tool": "read_drive_question_catalog",
+      "args": {
+        "exam_id": "MATH-MID-2027-01"
+      },
+      "result_summary": {
+        "type": "object",
+        "keys": [
+          "exam_id",
+          "questions"
+        ]
+      }
+    },
+    {
+      "tool": "get_student_state",
+      "args": {
+        "school_id": "SCHOOL-A-001"
+      },
+      "result_summary": {
+        "type": "object",
+        "keys": [
+          "progress",
+          "students"
+        ]
+      }
+    }
+  ],
+  "materials_found": 1,
+  "students_found": 2,
+  "work_plan": {
+    "plan_id": "PLAN-MATH-MID-2027-01-1",
+    "exam_id": "MATH-MID-2027-01",
+    "school_id": "SCHOOL-A-001",
+    "exam_date": "2027-01-20",
+    "principle": "개념 정리는 시험 15일 전까지, 문제 제작·조합·검토는 시험 14일 전부터 시험 1일 전까지 완료",
+    "schedule": {
+      "concept_review_end": "2027-01-05",
+      "problem_prep_start": "2027-01-06",
+      "problem_prep_deadline": "2027-01-19",
+      "review_deadline": "2027-01-19",
+      "status": "ON_TRACK",
+      "alerts": []
+    },
+    "tasks": [
+      {
+        "task_id": "TASK-001",
+        "type": "past_exam_curation",
+        "owner_teacher_id": "TEACHER-002",
+        "student_id": "STU-001",
+        "unit_id": "MATH-PROB",
+        "priority": "P0",
+        "inputs": [],
+        "due_date": "2026-12-13",
+        "status": "ASSIGNED"
+      },
+      {
+        "task_id": "TASK-002",
+        "type": "derived_question_creation",
+        "owner_teacher_id": "TEACHER-003",
+        "student_id": "STU-001",
+        "unit_id": "MATH-PROB",
+        "priority": "P0",
+        "inputs": [],
+        "outputs": [],
+        "due_date": "2026-12-14",
+        "status": "ASSIGNED"
+      },
+      {
+        "task_id": "TASK-003",
+        "type": "past_exam_curation",
+        "owner_teacher_id": "TEACHER-002",
+        "student_id": "STU-001",
+        "unit_id": "MATH-FUNC",
+        "priority": "P1",
+        "inputs": [
+          "DRIVE-Q-101"
+        ],
+        "due_date": "2026-12-15",
+        "status": "ASSIGNED"
+      },
+      {
+        "task_id": "TASK-004",
+        "type": "derived_question_creation",
+        "owner_teacher_id": "TEACHER-003",
+        "student_id": "STU-001",
+        "unit_id": "MATH-FUNC",
+        "priority": "P1",
+        "inputs": [
+          "DRIVE-Q-101"
+        ],
+        "outputs": [
+          "GEN-Q-201"
+        ],
+        "due_date": "2026-12-16",
+        "status": "ASSIGNED"
+      },
+      {
+        "task_id": "TASK-005",
+        "type": "past_exam_curation",
+        "owner_teacher_id": "TEACHER-002",
+        "student_id": "STU-002",
+        "unit_id": "MATH-EQ",
+        "priority": "P0",
+        "inputs": [],
+        "due_date": "2026-12-17",
+        "status": "ASSIGNED"
+      },
+      {
+        "task_id": "TASK-006",
+        "type": "derived_question_creation",
+        "owner_teacher_id": "TEACHER-003",
+        "student_id": "STU-002",
+        "unit_id": "MATH-EQ",
+        "priority": "P0",
+        "inputs": [],
+        "outputs": [],
+        "due_date": "2026-12-18",
+        "status": "ASSIGNED"
+      }
+    ],
+    "student_practice_sets": [
+      {
+        "student_id": "STU-001",
+        "past_question_ids": [
+          "DRIVE-Q-101"
+        ],
+        "derived_question_ids": [
+          "GEN-Q-201"
+        ],
+        "status": "PENDING_LEAD_REVIEW"
+      },
+      {
+        "student_id": "STU-002",
+        "past_question_ids": [],
+        "derived_question_ids": [],
+        "status": "PENDING_LEAD_REVIEW"
+      }
+    ]
+  },
+  "references": [
+    "exam_scope.json",
+    "drive_catalog.json",
+    "question_catalog.json",
+    "students.json",
+    "unit_progress.json"
+  ]
+}

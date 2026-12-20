@@ -1,0 +1,78 @@
+[
+  {
+    "student_id": "STU-M3-HIGH-01",
+    "alias": "가상학생 민재",
+    "school_id": "SCH-A",
+    "school_name": "가상 A중학교",
+    "textbook": "비상교육",
+    "grade": 3,
+    "track": "상",
+    "goal": "내신 1등급을 위한 이차방정식·이차함수 심화 응용 완성",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "challenge_extension",
+      "include_prerequisite_review": false
+    },
+    "unit_stats": {
+      "M3-U1": {"accuracy": 0.95, "wrong_streak": 0, "recent_wrong_tags": []},
+      "M3-U2": {"accuracy": 0.92, "wrong_streak": 0, "recent_wrong_tags": []},
+      "M3-U3": {"accuracy": 0.85, "wrong_streak": 1, "recent_wrong_tags": ["판별식_부호"]},
+      "M3-U4": {"accuracy": 0.62, "wrong_streak": 2, "recent_wrong_tags": ["꼭짓점_평행이동", "최댓값_범위"]}
+    },
+    "active_homeworks": [],
+    "learned_rules": []
+  },
+  {
+    "student_id": "STU-M3-MID-01",
+    "alias": "가상학생 서연",
+    "school_id": "SCH-B",
+    "school_name": "가상 B중학교",
+    "textbook": "천재교육",
+    "grade": 3,
+    "track": "중",
+    "goal": "이차방정식 풀이 실수를 줄여 안정적인 85점 이상 달성",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "step_by_step_hint",
+      "include_prerequisite_review": false
+    },
+    "unit_stats": {
+      "M3-U1": {"accuracy": 0.92, "wrong_streak": 0, "recent_wrong_tags": []},
+      "M3-U2": {"accuracy": 0.78, "wrong_streak": 1, "recent_wrong_tags": ["대각선_인수분해"]},
+      "M3-U3": {"accuracy": 0.55, "wrong_streak": 2, "recent_wrong_tags": ["인수분해_풀이", "이차방정식_근의공식"]},
+      "M3-U4": {"accuracy": 0.65, "wrong_streak": 1, "recent_wrong_tags": ["축의_방정식"]}
+    },
+    "active_homeworks": [],
+    "learned_rules": []
+  },
+  {
+    "student_id": "STU-M3-LOW-01",
+    "alias": "가상학생 도윤",
+    "school_id": "SCH-A",
+    "school_name": "가상 A중학교",
+    "textbook": "비상교육",
+    "grade": 3,
+    "track": "하",
+    "goal": "기초 인수분해부터 다시 다져 이차방정식·이차함수 기본 문항 풀기",
+    "preferences": {
+      "max_homework_count": 2,
+      "explanation_style": "prerequisite_scaffold",
+      "include_prerequisite_review": true
+    },
+    "unit_stats": {
+      "M3-U1": {"accuracy": 0.65, "wrong_streak": 1, "recent_wrong_tags": ["근호_계산"]},
+      "M3-U2": {"accuracy": 0.45, "wrong_streak": 3, "recent_wrong_tags": ["인수분해_공통인수", "이차식_인수분해"]},
+      "M3-U3": {"accuracy": 0.40, "wrong_streak": 2, "recent_wrong_tags": ["인수분해_풀이"]},
+      "M3-U4": {"accuracy": 0.50, "wrong_streak": 2, "recent_wrong_tags": ["꼭짓점_좌표"]}
+    },
+    "active_homeworks": [
+      {
+        "homework_id": "HW-INIT-001",
+        "unit_code": "M3-U2",
+        "status": "PENDING",
+        "assigned_at": "2026-12-18T18:00:00+09:00"
+      }
+    ],
+    "learned_rules": []
+  }
+]

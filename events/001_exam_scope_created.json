@@ -1,0 +1,15 @@
+{
+  "event_id": "EVT-SCOPE-MATH-MID-2027-01-V1",
+  "timestamp": "2026-12-13T10:00:00+09:00",
+  "type": "exam_scope_created",
+  "source": "teacher_console_replay",
+  "payload": {
+    "teacher_id": "TEACHER-001",
+    "class_id": "CLASS-MATH-A",
+    "exam_id": "MATH-MID-2027-01",
+    "school_id": "SCHOOL-A-001",
+    "subject": "수학",
+    "scope_version": 1,
+    "expected_action": "PREPARE_STUDENT_KAKAO_DRAFTS"
+  }
+}

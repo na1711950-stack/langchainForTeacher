@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-M3-11-HOLD-PENDING-CONFLICT",
+  "timestamp": "2026-12-19T10:50:00+09:00",
+  "type": "student_feedback_submitted",
+  "source": "student_feedback_replay",
+  "payload": {
+    "student_id": "STU-M3-LOW-01",
+    "unit_code": "M3-U2",
+    "question_id": "M3H-U2-E01",
+    "feedback": "too_hard",
+    "comment": "이미 받은 인수분해 숙제가 너무 어려워요"
+  }
+}

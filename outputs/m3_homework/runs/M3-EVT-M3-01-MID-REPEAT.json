@@ -1,0 +1,84 @@
+{
+  "run_id": "M3-EVT-M3-01-MID-REPEAT",
+  "event_id": "EVT-M3-01-MID-REPEAT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-MID-01",
+  "unit_code": "M3-U3",
+  "stage": "HITL_INTERRUPT",
+  "decision": "AWAITING_APPROVAL",
+  "llm_called": true,
+  "langsmith_tracing": "false",
+  "server_validation": {
+    "status": "PASS",
+    "failed_checks": [],
+    "checks": [
+      {
+        "check": "read_tools_called_first",
+        "ok": true
+      },
+      {
+        "check": "curriculum_2026_m3_unit",
+        "ok": true
+      },
+      {
+        "check": "problem_count_within_rule_limit",
+        "ok": true,
+        "max_allowed": 2
+      },
+      {
+        "check": "type_weights_valid",
+        "ok": true,
+        "type_weights": {
+          "objective": 2,
+          "constructed": 1
+        }
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U3"
+      },
+      "result_sha256": "7a10f9c9a674b1a0e94f2c16304d340f56eff53aa04df89ab81b14748bfb4b30"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-MID-01"
+      },
+      "result_sha256": "abe8dedbf23951aec042282a011f4a72d1bd577c62f6748c41bc499d8fb01759"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U3",
+        "target_difficulty": "medium",
+        "target_category": "기본"
+      },
+      "result_sha256": "a73fabdc92d9ac4b24ffea655ddcdd47f65a0df507212572f3c73df843095355"
+    }
+  ],
+  "proposed_assignment": {
+    "target_difficulty": "medium",
+    "rationale": "학생 STU-M3-MID-01(가상학생 서연, 중반)은 M3-U3 단원 채점 알림 결과 점수 60점 및 오답 2문항(4번 인수분해 풀이, 7번 이차방정식 근의공식)을 기록하였습니다. 최근 오답 누적 횟수가 임계치(2회)에 도달함에 따라, 학습 설명 방식을 기존 '단계별 힌트'에서 '도식·비유 설명(직관적 이해)'으로 전환하고 기본/응용 변형 문항 2문항을 맞춤 숙제로 구성하였습니다.",
+    "student_id": "STU-M3-MID-01",
+    "is_difficulty_calibration": false,
+    "target_category": "기본",
+    "problem_count": 2,
+    "title": "[중반 보완 · 기본] 가상학생 서연 - 이차방정식 맞춤 숙제 (2문항)",
+    "difficulty_rationale": "중반 학생의 M3-U3(이차방정식) 단원 오답 문항(4번 인수분해 풀이, 7번 이차방정식 근의공식)에 대한 개념 및 기본 유형 보완을 위해 미디엄 난이도 문제 2문항을 출제합니다.",
+    "unit_code": "M3-U3",
+    "include_prerequisite": false,
+    "problems_markdown": "### [중반 보완 · 기본] 가상학생 서연 맞춤형 숙제 (M3-U3 이차방정식)\n- **교육과정 기준**: 2026년 중3 수학 (2015 개정 교육과정)\n- **개인 목표**: 이차방정식 풀이 실수를 줄여 안정적인 85점 이상 달성\n- **출제 전략**: 중반 · 유형=기본(medium) · 선수개념 복습=미포함 · 유형 비중=(객관식/단답형 2 : 서술형 1)\n- **설명 노트**: 동일 단원/유형 반복 오답(2회) 감지 → 설명 방식 전환(단계별 힌트(절차 분해) → 도식·비유 설명(직관적 이해)) + 동일 유형 변형 문항 배치\n\n#### 문제\n1. **[M3-U3 · 기본 · medium · 인수분해_풀이]** 이차방정식 2x² + 3x - 2 = 0을 푸시오.\n   - *단계 힌트*: 2x² 항은 2x와 x로, 상수항 -2는 -1과 +2로 대각선 곱을 맞춰보세요.\n2. **[M3-U3 · 응용 · hard · 판별식_부호]** 이차방정식 x² - (k+1)x + k = 0이 서로 다른 두 실근을 가지면서 두 근이 모두 양수가 되도록 하는 k의 값의 범위를 서술하시오.\n   - *단계 힌트*: 인수분해로 두 근을 직접 구한 뒤, 서로 다름과 양수 조건을 각각 따지세요.\n\n#### 정답 및 해설 (강사 확인용)\n1. **정답**: `x = 1/2 또는 x = -2` — (2x-1)(x+2)=0이므로 x=1/2 또는 x=-2이다.\n2. **정답**: `k > 0, k ≠ 1` — (x-1)(x-k)=0에서 두 근은 1과 k. 서로 다른 두 양수이므로 k > 0이고 k ≠ 1이다."
+  },
+  "audit_reasoning": {
+    "why_intervened_or_silent": "학생 STU-M3-MID-01(가상학생 서연, 중반)은 M3-U3 단원 채점 알림 결과 점수 60점 및 오답 2문항(4번 인수분해 풀이, 7번 이차방정식 근의공식)을 기록하였습니다. 최근 오답 누적 횟수가 임계치(2회)에 도달함에 따라, 학습 설명 방식을 기존 '단계별 힌트'에서 '도식·비유 설명(직관적 이해)'으로 전환하고 기본/응용 변형 문항 2문항을 맞춤 숙제로 구성하였습니다.",
+    "difficulty_rationale": "중반 학생의 M3-U3(이차방정식) 단원 오답 문항(4번 인수분해 풀이, 7번 이차방정식 근의공식)에 대한 개념 및 기본 유형 보완을 위해 미디엄 난이도 문제 2문항을 출제합니다.",
+    "control_status": "AWAITING_APPROVAL_DRAFT_ONLY",
+    "hold_or_silent_reason": "강사 승인 대기 중 (메일·카카오톡·Drive 초안만 생성됨)"
+  },
+  "timestamp": "2026-12-19T08:46:31.260416+00:00"
+}

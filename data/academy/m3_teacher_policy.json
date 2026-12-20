@@ -1,0 +1,24 @@
+{
+  "teacher_id": "TCH-DEMO-01",
+  "role": "중3 수학 상·중·하 반 담임 강사 (단일 강사 1인 운영)",
+  "single_teacher_mode": true,
+  "goal": "반별 공통 수업만으로는 챙기기 어려운 학생 개개인 오답과 난이도 피드백을 놓치지 않고, 꼭 필요할 때만 맞춤형 보충 숙제와 채널 초안을 준비해 승인 후 부여한다.",
+  "preferences": {
+    "repeat_wrong_threshold": 2,
+    "stuck_progress_threshold": 3,
+    "careless_ignore_min_accuracy": 0.9,
+    "default_max_problems": 2,
+    "exam_total_questions": 22,
+    "exam_question_range_hint": "20~26 (교사 재량껏 설정 가능)",
+    "type_weights": {"objective": 2, "constructed": 1},
+    "require_hitl_approval": true,
+    "external_channels_draft_only": true,
+    "explicit_command_required_for_send": true,
+    "problem_categories": ["개념", "기본", "응용"],
+    "track_strategy": {
+      "상": {"target_difficulty": "hard", "target_category": "응용", "include_prerequisite": false, "tone": "심화 응용 및 서술형 사고 유도"},
+      "중": {"target_difficulty": "medium", "target_category": "기본", "include_prerequisite": false, "tone": "핵심 유형 정착 및 단계별 힌트"},
+      "하": {"target_difficulty": "easy", "target_category": "개념", "include_prerequisite": true, "tone": "선수개념 복습 + 기초 연산 자신감 회복"}
+    }
+  }
+}

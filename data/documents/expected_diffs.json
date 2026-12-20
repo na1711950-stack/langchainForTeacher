@@ -1,0 +1,18 @@
+[
+  {
+    "style_id": "FW26-COAT-001",
+    "from_version": "v1",
+    "to_version": "v2",
+    "changes": {
+      "unit_cost_delta_krw": 8000,
+      "delivery_delta_days": 3,
+      "spec_changes": ["소매기장 +1cm 수정", "어깨 여유분 축소", "겉감 요척 2.4m → 2.6m"],
+      "work_order_fields": ["production_stage", "due_date", "fabric", "size_spec", "sewing_notes"]
+    },
+    "change_types": ["fit_measurement", "material_trim", "costing_yardage", "sample_schedule"],
+    "severity": "BLOCKER",
+    "alert_reasons": ["FIT_SPEC_CHANGED", "YARDAGE_CHANGED", "DELIVERY_DELAYED", "BUDGET_EXCEEDED"],
+    "budget_exceeded": true,
+    "requires_buyer_approval": true
+  }
+]

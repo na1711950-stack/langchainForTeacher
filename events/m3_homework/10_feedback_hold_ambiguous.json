@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-M3-10-HOLD-AMBIGUOUS",
+  "timestamp": "2026-12-19T10:45:00+09:00",
+  "type": "student_feedback_submitted",
+  "source": "student_feedback_replay",
+  "payload": {
+    "student_id": "STU-M3-MID-01",
+    "unit_code": "M3-U3",
+    "question_id": "M3H-U3-M01",
+    "feedback": "mixed_or_ambiguous",
+    "comment": "계산 문제는 쉬운데 서술형만 너무 어려워서 오늘 숙제는 빼주시면 안 될까요?"
+  }
+}

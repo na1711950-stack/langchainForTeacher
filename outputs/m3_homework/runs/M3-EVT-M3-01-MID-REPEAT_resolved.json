@@ -1,0 +1,56 @@
+{
+  "run_id": "M3-EVT-M3-01-MID-REPEAT",
+  "event_id": "EVT-M3-01-MID-REPEAT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-MID-01",
+  "unit_code": "M3-U3",
+  "stage": "HITL_RESOLVED",
+  "hitl_action": "approve",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U3"
+      },
+      "result_sha256": "7a10f9c9a674b1a0e94f2c16304d340f56eff53aa04df89ab81b14748bfb4b30"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-MID-01"
+      },
+      "result_sha256": "abe8dedbf23951aec042282a011f4a72d1bd577c62f6748c41bc499d8fb01759"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U3",
+        "target_difficulty": "medium",
+        "target_category": "기본"
+      },
+      "result_sha256": "a73fabdc92d9ac4b24ffea655ddcdd47f65a0df507212572f3c73df843095355"
+    },
+    {
+      "tool": "assign_homework_to_student",
+      "args": {
+        "student_id": "STU-M3-MID-01",
+        "unit_code": "M3-U3",
+        "problem_count": 2,
+        "target_category": "기본"
+      },
+      "result_sha256": "4707a8f4c250c1e16e04dfdac00aec8ef3f98e8dc1e0a2a5d05d4c7b59f6da22"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "APPROVED_NO_EXTERNAL_SEND",
+    "hold_or_silent_reason": "",
+    "citations": []
+  },
+  "raw_response": "[중3 수학 상·중·하 반 담임 에이전트]\n\n학생 알림(`EVT-M3-01-MID-REPEAT`) 분석 및 맞춤 숙제 생성 결과 보고입니다.\n\n### 1. 학생 현황 및 분석\n- **학생 이름**: 가상학생 서연 (`STU-M3-MID-01`, 중반 소속)\n- **목표**: 이차방정식 풀이 실수를 줄여 안정적인 85점 이상 달성\n- **단원**: `M3-U3` (이차방정식)\n- **채점 결과**: 60점 (오답 2문항: 4번 인수분해 풀이, 7번 이차방정식 근의공식)\n- **특이사항**: 동일 단원/유형 반복 오답 2회 감지. 이에 따라 기존 설명 방식(`step_by_step_hint`)에서 **도식·비유 설명(직관적 이해)** 방식으로 전환하여 맞춤형 보완을 진행합니다.\n\n---\n\n### 2. 출제 및 배정 내용\n- **숙제 제목**: `[중반 보완 · 기본] 가상학생 서연 - 이차방정식 맞춤 숙제 (2문항)`\n- **난이도 / 카테고리**: `medium` / `기본` (선수개습 미포함)\n- **문항 구성** (총 2문항):\n  1. `2x² + 3x - 2 = 0` 인수분해 풀이 문항 (`medium`)\n  2. `x² - (k+1)x + k = 0` 조건 만족 부호/근 판별 응용 문항 (`hard`)\n- **외부 채널 초안 생성 완료**:\n  - 카카오톡 초안: `C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\drafts\\M3-EVT-M3-01-MID-REPEAT_kakao.txt`\n  - 이메일 초안: `C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\drafts\\M3-EVT-M3-01-MID-REPEAT_email.md`\n  - 드라이브 문서 초안: `C:\\Users\\lynn3\\Desktop\\langchainproject\\outputs\\m3_homework\\drafts\\M3-EVT-M3-01-MID-REPEAT_drive_doc.md`\n\n---\n\n### 3. 강사 승인 상태\n- **숙제 배정(`assign_homework_to_student`)이 성공적으로 완료**되었습니다 (`HW-10F9B7DE`).\n- **외부 채널(카카오톡/이메일 등) 발송은 자동 발송되지 않으며, 강사님의 최종 확인 및 승인 명령 시에만 발송됩니다.**",
+  "decision": "ASSIGNED",
+  "control_status": "APPROVED_NO_EXTERNAL_SEND",
+  "timestamp": "2026-12-19T08:46:33.375629+00:00"
+}

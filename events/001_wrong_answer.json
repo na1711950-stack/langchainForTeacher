@@ -1,0 +1,15 @@
+{
+  "event_id": "EVT-Q-001-20261213-01",
+  "timestamp": "2026-12-13T09:00:00+09:00",
+  "type": "wrong_answer_submitted",
+  "source": "local_replay",
+  "payload": {
+    "user_id": "learner_demo_01",
+    "question_id": "Q-001",
+    "concept_id": "DB-NORMALIZATION-01",
+    "is_correct": false,
+    "selected_answer": 1,
+    "wrong_reason": "term_confusion",
+    "elapsed_seconds": 42
+  }
+}

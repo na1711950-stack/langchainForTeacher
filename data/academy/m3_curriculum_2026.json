@@ -1,0 +1,69 @@
+{
+  "curriculum_year": 2026,
+  "grade": 3,
+  "subject": "수학",
+  "revision": "2015 개정 교육과정",
+  "textbook_mappings": {
+    "비상교육": {"1-1": "M3-U1", "2-1": "M3-U2", "2-2": "M3-U3", "3-1": "M3-U4"},
+    "천재교육": {"1-1": "M3-U1", "2-1": "M3-U2", "3-1": "M3-U3", "4-1": "M3-U4"}
+  },
+  "note": "2022 개정 교육과정은 2025년 중1, 2026년 중2, 2027년 중3 순차 적용되므로 2026년 중3은 2015 개정 교육과정을 따른다(통계 상자그림 제외).",
+  "units": [
+    {
+      "unit_code": "M3-U1",
+      "semester": 1,
+      "domain": "수와 연산",
+      "title": "제곱근과 실수",
+      "subtopics": ["제곱근의 뜻과 성질", "무리수와 실수", "근호를 포함한 식의 계산"],
+      "prerequisites": []
+    },
+    {
+      "unit_code": "M3-U2",
+      "semester": 1,
+      "domain": "문자와 식",
+      "title": "다항식의 곱셈과 인수분해",
+      "subtopics": ["다항식의 곱셈과 곱셈 공식", "인수분해의 뜻과 공식"],
+      "prerequisites": []
+    },
+    {
+      "unit_code": "M3-U3",
+      "semester": 1,
+      "domain": "문자와 식",
+      "title": "이차방정식",
+      "subtopics": ["이차방정식의 뜻과 인수분해 풀이", "제곱근·완전제곱식·근의 공식", "이차방정식의 활용"],
+      "prerequisites": ["M3-U2", "M3-U1"]
+    },
+    {
+      "unit_code": "M3-U4",
+      "semester": 1,
+      "domain": "함수",
+      "title": "이차함수와 그래프",
+      "subtopics": ["이차함수의 뜻과 y=ax²의 그래프", "y=a(x-p)²+q의 그래프", "y=ax²+bx+c의 그래프와 성질"],
+      "prerequisites": ["M3-U3"]
+    },
+    {
+      "unit_code": "M3-U5",
+      "semester": 2,
+      "domain": "기하",
+      "title": "삼각비",
+      "subtopics": ["삼각비의 뜻과 특수각(30°, 45°, 60°)", "삼각비의 길이·넓이 활용"],
+      "prerequisites": ["M3-U1"]
+    },
+    {
+      "unit_code": "M3-U6",
+      "semester": 2,
+      "domain": "기하",
+      "title": "원의 성질",
+      "subtopics": ["원과 직선(현과 접선)", "원주각과 중심각", "원에 내접하는 사각형"],
+      "prerequisites": ["M3-U5"]
+    },
+    {
+      "unit_code": "M3-U7",
+      "semester": 2,
+      "domain": "확률과 통계",
+      "title": "통계",
+      "subtopics": ["대푯값(평균·중앙값·최빈값)", "산포도(분산·표준편차)", "산점도와 상관관계"],
+      "prerequisites": []
+    }
+  ]
+}

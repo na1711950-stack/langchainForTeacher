@@ -1,0 +1,14 @@
+{
+  "exam_id": "MATH-MID-2027-01",
+  "class_id": "CLASS-MATH-A",
+  "school_id": "SCHOOL-A-001",
+  "school_name": "A고등학교",
+  "subject": "수학",
+  "exam_date": "2027-01-20",
+  "scope_version": 1,
+  "scope_units": [
+    {"unit_id": "MATH-FUNC", "name": "함수", "priority": 1},
+    {"unit_id": "MATH-EQ", "name": "방정식", "priority": 2},
+    {"unit_id": "MATH-PROB", "name": "확률", "priority": 3}
+  ]
+}

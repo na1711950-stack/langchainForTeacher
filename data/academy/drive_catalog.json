@@ -1,0 +1,19 @@
+[
+  {
+    "file_id": "DRIVE-FILE-001",
+    "revision_id": "REV-003",
+    "school_id": "SCHOOL-A-001",
+    "school_name": "A고등학교",
+    "year": 2026,
+    "term": "2학기",
+    "exam_type": "중간고사",
+    "subject": "수학",
+    "material_type": "past_exam",
+    "file_name": "2026_A고_2학기_중간_수학_기출.pdf",
+    "uploaded_by": "TEACHER-002",
+    "uploader_role": "assistant_teacher",
+    "mime_type": "application/pdf",
+    "content_hash": "demo-hash-001",
+    "status": "PENDING_LEAD_TEACHER_REVIEW"
+  }
+]

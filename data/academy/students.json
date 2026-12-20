@@ -1,0 +1,22 @@
+[
+  {
+    "student_id": "STU-001",
+    "class_id": "CLASS-MATH-A",
+    "school_id": "SCHOOL-A-001",
+    "school_name": "A고등학교",
+    "grade": 2,
+    "name": "민수",
+    "guardian_or_student_contact": "010-0000-0001",
+    "notification_consent": true
+  },
+  {
+    "student_id": "STU-002",
+    "class_id": "CLASS-MATH-A",
+    "school_id": "SCHOOL-A-001",
+    "school_name": "A고등학교",
+    "grade": 2,
+    "name": "지우",
+    "guardian_or_student_contact": "010-0000-0002",
+    "notification_consent": true
+  }
+]

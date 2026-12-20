@@ -1,0 +1,66 @@
+{
+  "run_id": "M3-EVT-M3-05-HIGH-REJECT",
+  "event_id": "EVT-M3-05-HIGH-REJECT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-HIGH-01",
+  "unit_code": "M3-U4",
+  "stage": "HITL_RESOLVED",
+  "hitl_action": "reject",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U4"
+      },
+      "result_sha256": "cb973504f9f310d7c65ea9b0989097f054cf17c64238866f643d0f8474c07c27"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-HIGH-01"
+      },
+      "result_sha256": "5df3836bd41165125b6609df55e0701d00e2b9a7d9e411ab26c1fe82746be34d"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-HIGH-01",
+        "unit_code": "M3-U4",
+        "target_difficulty": "hard",
+        "target_category": "응용"
+      },
+      "result_sha256": "0219a9a2bc38159360154c8250caf04ff1d35e86a08ac1803a5796e0dd40795e"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-HIGH-01",
+        "unit_code": "M3-U4",
+        "target_difficulty": "hard",
+        "target_category": "응용"
+      },
+      "result_sha256": "739796e5c007c33b310753090f8037a931ab254393c4cb44f3b70cf33efe7505"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "REJECTED",
+    "hold_or_silent_reason": "내신 직전이라 객관식/단답형 비중을 높이고(3:1) 1문항 핵심만 출제하세요",
+    "citations": []
+  },
+  "raw_response": "",
+  "decision": "REJECTED",
+  "control_status": "REJECTED",
+  "learned_rule_saved": {
+    "rule_id": "LR-436611",
+    "source": "teacher_rejection",
+    "rule": "내신 직전이라 객관식/단답형 비중을 높이고(3:1) 1문항 핵심만 출제하세요",
+    "type_weights": {
+      "objective": 3,
+      "constructed": 1
+    },
+    "max_count": 1
+  },
+  "timestamp": "2026-12-19T08:46:44.471623+00:00"
+}

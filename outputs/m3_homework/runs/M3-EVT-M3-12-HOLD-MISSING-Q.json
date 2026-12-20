@@ -1,0 +1,20 @@
+{
+  "run_id": "M3-EVT-M3-12-HOLD-MISSING-Q",
+  "event_id": "EVT-M3-12-HOLD-MISSING-Q",
+  "event_type": "student_feedback_submitted",
+  "student_id": "STU-M3-MID-01",
+  "unit_code": "M3-U4",
+  "stage": "PRE_FILTER",
+  "llm_called": false,
+  "tool_calls": [],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "직전과 동일한 난이도 피드백이므로 중복 조정하지 않습니다.",
+    "difficulty_rationale": "해당 없음 (사전 필터 차단)",
+    "control_status": "SILENT",
+    "hold_or_silent_reason": "DUPLICATE_FEEDBACK"
+  },
+  "decision": "SILENT",
+  "reason_code": "DUPLICATE_FEEDBACK",
+  "reason": "직전과 동일한 난이도 피드백이므로 중복 조정하지 않습니다.",
+  "timestamp": "2026-12-19T08:48:37.815230+00:00"
+}

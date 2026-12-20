@@ -1,0 +1,82 @@
+{
+  "exam_id": "DEMO-A-2026-G3-S1-FINAL",
+  "scope_version": 2,
+  "input_sha256": "1e7af4e3b199e242d0f80f2f12cfbe0423025eb7bc6067628b98e416d1b251c1",
+  "source": "가상 학교 정정 공지 v2: 이차방정식 활용 제외",
+  "included_question_ids": [
+    "Q05",
+    "Q06",
+    "Q09",
+    "Q10"
+  ],
+  "excluded": [
+    {
+      "question_id": "Q07",
+      "outside_units": [
+        "APPLICATION"
+      ],
+      "source": "가상 학교 정정 공지 v2: 이차방정식 활용 제외"
+    },
+    {
+      "question_id": "Q08",
+      "outside_units": [
+        "APPLICATION"
+      ],
+      "source": "가상 학교 정정 공지 v2: 이차방정식 활용 제외"
+    }
+  ],
+  "distributions": {
+    "primary_unit": {
+      "EQUATION": 2,
+      "FUNCTION": 2
+    },
+    "difficulty": {
+      "easy": 2,
+      "medium": 1,
+      "hard": 1
+    },
+    "type": {
+      "short": 3,
+      "constructed": 1
+    }
+  },
+  "total_points": 20,
+  "estimated_minutes": 16,
+  "ready_deadline": "2026-06-22",
+  "warnings": [
+    {
+      "code": "OUT_OF_SCOPE",
+      "question_ids": [
+        "Q07",
+        "Q08"
+      ]
+    },
+    {
+      "code": "QUESTION_COUNT",
+      "actual": 4,
+      "target": 6,
+      "shortage": 2
+    },
+    {
+      "code": "BALANCE",
+      "dimension": "difficulty",
+      "label": "easy",
+      "actual_count": 2,
+      "actual_ratio": 0.5,
+      "target_ratio": 0.3333
+    },
+    {
+      "code": "POINT_TOTAL",
+      "actual": 20,
+      "target": 30
+    },
+    {
+      "code": "LATE_REVISION",
+      "deadline": "2026-06-22",
+      "action": "배포 전 수정·재검토 우선 처리"
+    }
+  ],
+  "balance_status": "WARNING",
+  "approval": "PENDING_TEACHER_REVIEW",
+  "external_action": "NONE"
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "M3-EVT-M3-05B-HIGH-AFTER-REJECT",
+  "event_id": "EVT-M3-05B-HIGH-AFTER-REJECT",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-HIGH-01",
+  "unit_code": "M3-U4",
+  "stage": "HITL_RESOLVED",
+  "hitl_action": "approve",
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U4"
+      },
+      "result_sha256": "cb973504f9f310d7c65ea9b0989097f054cf17c64238866f643d0f8474c07c27"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-HIGH-01"
+      },
+      "result_sha256": "59e3cd6b0af2137cb1c732b58273b69578a907e4a3bcc7260fe9d224bc10ddd9"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-HIGH-01",
+        "unit_code": "M3-U4",
+        "target_difficulty": "hard",
+        "target_category": "응용"
+      },
+      "result_sha256": "aad5fd0ba1621d3a118a8d82c8463f950cab31c47ce809c9147841e6ab1c1d2a"
+    },
+    {
+      "tool": "assign_homework_to_student",
+      "args": {
+        "student_id": "STU-M3-HIGH-01",
+        "unit_code": "M3-U4",
+        "problem_count": 1,
+        "target_category": "응용"
+      },
+      "result_sha256": "7f0df5dad821b1a3cda913e67123bced0b2ba599358b8794a82ee1df3dd1a02c"
+    }
+  ],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "",
+    "difficulty_rationale": "",
+    "control_status": "APPROVED_NO_EXTERNAL_SEND",
+    "hold_or_silent_reason": "",
+    "citations": []
+  },
+  "raw_response": "[중3 수학 상반 담임 에이전트 리포트]\n\n- **학생 정보**: STU-M3-HIGH-01 (가상학생 민재 / 상반)\n- **단원**: M3-U4 (이차함수와 그래프)\n- **채점 결과**: 70점 / 오답 9번 (개념 태그: `최댓값_범위`)\n- **분석 및 조치**:\n  - `read_student_profile_and_history` 및 `read_m3_2026_curriculum`을 통해 민재 학생의 프로필(내신 1등급 목표, 반복 오답 태그 `꼭짓점_평행이동`, `최댓값_범위`)을 확인했습니다.\n  - 동일 단원 오답 누적(2회)으로 인해 설명 방식이 `challenge_extension`에서 `도식·비유 설명(직관적 이해)`으로 자동 전환되었습니다.\n  - 내신 직전 규칙(`LR-436611`, 핵심 1문항 출제)에 맞추어 `응용` 난이도 1문항을 엄선하여 맞춤형 숙제 초안을 작성했습니다.\n  - 강사 승인 프로세스를 거쳐 최종 숙제(`HW-3B567ED6`)를 배정 완료하였으며, 외부 채널(카카오톡/이메일/드라이브) 초안 파일 생성까지 정상적으로 마쳤습니다. (직접 발송은 차단되어 있으며 초안 상태로 대기 중입니다.)",
+  "decision": "ASSIGNED",
+  "control_status": "APPROVED_NO_EXTERNAL_SEND",
+  "timestamp": "2026-12-19T08:47:09.214362+00:00"
+}

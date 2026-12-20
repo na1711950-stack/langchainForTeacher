@@ -1,0 +1,84 @@
+{
+  "run_id": "M3-EVT-M3-06-LOW-PREREQ",
+  "event_id": "EVT-M3-06-LOW-PREREQ",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-LOW-01",
+  "unit_code": "M3-U3",
+  "stage": "HITL_INTERRUPT",
+  "decision": "AWAITING_APPROVAL",
+  "llm_called": true,
+  "langsmith_tracing": "false",
+  "server_validation": {
+    "status": "PASS",
+    "failed_checks": [],
+    "checks": [
+      {
+        "check": "read_tools_called_first",
+        "ok": true
+      },
+      {
+        "check": "curriculum_2026_m3_unit",
+        "ok": true
+      },
+      {
+        "check": "problem_count_within_rule_limit",
+        "ok": true,
+        "max_allowed": 2
+      },
+      {
+        "check": "type_weights_valid",
+        "ok": true,
+        "type_weights": {
+          "objective": 2,
+          "constructed": 1
+        }
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "read_m3_2026_curriculum",
+      "args": {
+        "unit_code": "M3-U3"
+      },
+      "result_sha256": "7a10f9c9a674b1a0e94f2c16304d340f56eff53aa04df89ab81b14748bfb4b30"
+    },
+    {
+      "tool": "read_student_profile_and_history",
+      "args": {
+        "student_id": "STU-M3-LOW-01"
+      },
+      "result_sha256": "4b3fc5b7a6f8afa16e34da0c067aea500ec1de4ed77422b541f7686dacbc4a6b"
+    },
+    {
+      "tool": "select_or_draft_custom_problems",
+      "args": {
+        "student_id": "STU-M3-LOW-01",
+        "unit_code": "M3-U3",
+        "target_difficulty": "easy",
+        "target_category": "개념"
+      },
+      "result_sha256": "23a34f2f40e79a69117504abd52d6cfa7fa44734bcc3c62e530d0161ec9820b7"
+    }
+  ],
+  "proposed_assignment": {
+    "problems_markdown": "### [하반 보완 · 개념] 가상학생 도윤 맞춤형 숙제 (M3-U3 이차방정식)\n- **교육과정 기준**: 2026년 중3 수학 (2015 개정 교육과정)\n- **개인 목표**: 기초 인수분해부터 다시 다져 이차방정식·이차함수 기본 문항 풀기\n- **출제 전략**: 하반 · 유형=개념(easy) · 선수개ень 복습=포함 · 유형 비중=(객관식/단답형 2 : 서술형 1)\n- **설명 노트**: 동일 단원/유형 반복 오답(2회) 감지 → 설명 방식 전환(prerequisite_scaffold → 도식·비유 설명(직관적 이해)) + 동일 유형 변형 문항 배치\n\n#### 문제\n1. **[M3-U3 · 개념 · easy · 인수분해_풀이]** 이차방정식 (x-3)(x+4)=0의 해를 구하시오.\n   - *단계 힌트*: A×B=0이면 A=0 또는 B=0임을 이용하세요.\n2. **[M3-U3 · 응용 · hard · 판별식_부호]** 이차방정식 x² - (k+1)x + k = 0이 서로 다른 두 실근을 가지면서 두 근이 모두 양수가 되도록 하는 k의 값의 범위를 서술하시오.\n   - *단계 힌트*: 인수분해로 두 근을 직접 구한 뒤, 서로 다름과 양수 조건을 각각 따지세요.\n\n#### 정답 및 해설 (강사 확인용)\n1. **정답**: `x = 3 또는 x = -4` — x-3=0에서 x=3, x+4=0에서 x=-4이다.\n2. **정답**: `k > 0, k ≠ 1` — (x-1)(x-k)=0에서 두 근은 1과 k. 서로 다른 두 양수이므로 k > 0이고 k ≠ 1이다.",
+    "unit_code": "M3-U3",
+    "student_id": "STU-M3-LOW-01",
+    "is_difficulty_calibration": false,
+    "include_prerequisite": true,
+    "title": "[하반 보완 · 개념] 가상학생 도윤 - 이차방정식 맞춤 숙제 (2문항)",
+    "target_category": "개념",
+    "problem_count": 2,
+    "target_difficulty": "easy",
+    "difficulty_rationale": "STU-M3-LOW-01 학생은 하반이며 M3-U3(이차방정식) 단원의 채점 결과 45점으로 부진하고 인수분해 풀이 및 근의 공식에서 오답을 기록했습니다. 또한 선행 단원 M3-U2(다항식의 곱셈과 인수분해)의 인수분해 선수개념에 어려움을 겪고 있으므로, 선수개념 복습과 기초 연산 자신감 회복을 위해 M3-U2/M3-U3 선행학습 및 개념 중심의 쉬운 문항으로 구성합니다.",
+    "rationale": "STU-M3-LOW-01 학생은 하반이며 최근 채점 결과 45점으로 인수분해 풀이 및 근의 공식 오답이 누적되었습니다. 선수개념(M3-U2 인수분해) 보완 및 개념 회복을 위한 쉬운 난이도 맞춤 숙제 2문항 배정이 필요합니다."
+  },
+  "audit_reasoning": {
+    "why_intervened_or_silent": "STU-M3-LOW-01 학생은 하반이며 최근 채점 결과 45점으로 인수분해 풀이 및 근의 공식 오답이 누적되었습니다. 선수개념(M3-U2 인수분해) 보완 및 개념 회복을 위한 쉬운 난이도 맞춤 숙제 2문항 배정이 필요합니다.",
+    "difficulty_rationale": "STU-M3-LOW-01 학생은 하반이며 M3-U3(이차방정식) 단원의 채점 결과 45점으로 부진하고 인수분해 풀이 및 근의 공식에서 오답을 기록했습니다. 또한 선행 단원 M3-U2(다항식의 곱셈과 인수분해)의 인수분해 선수개념에 어려움을 겪고 있으므로, 선수개념 복습과 기초 연산 자신감 회복을 위해 M3-U2/M3-U3 선행학습 및 개념 중심의 쉬운 문항으로 구성합니다.",
+    "control_status": "AWAITING_APPROVAL_DRAFT_ONLY",
+    "hold_or_silent_reason": "강사 승인 대기 중 (메일·카카오톡·Drive 초안만 생성됨)"
+  },
+  "timestamp": "2026-12-19T08:47:31.850073+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "exam_id": "DEMO-A-2026-G3-S1-FINAL",
+  "scope_version": 1,
+  "input_sha256": "7fe9a2fa3c33185208ccbe0b2a3fc017a5875b0b7b45e2f2fa356e1998a2d771",
+  "source": "가상 학교 공지 v1: 이차방정식 풀이·활용, 이차함수",
+  "included_question_ids": [
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10"
+  ],
+  "excluded": [],
+  "distributions": {
+    "primary_unit": {
+      "EQUATION": 2,
+      "APPLICATION": 2,
+      "FUNCTION": 2
+    },
+    "difficulty": {
+      "easy": 2,
+      "medium": 2,
+      "hard": 2
+    },
+    "type": {
+      "short": 4,
+      "constructed": 2
+    }
+  },
+  "total_points": 30,
+  "estimated_minutes": 26,
+  "ready_deadline": "2026-06-22",
+  "warnings": [],
+  "balance_status": "PASS",
+  "approval": "PENDING_TEACHER_REVIEW",
+  "external_action": "NONE"
+}

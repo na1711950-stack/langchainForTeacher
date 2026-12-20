@@ -1,0 +1,25 @@
+{
+  "event_id": "EVT-FW26-COAT-001-REV2",
+  "timestamp": "2026-12-13T09:00:00+09:00",
+  "type": "document_revision",
+  "source": "local_replay",
+  "payload": {
+    "style_id": "FW26-COAT-001",
+    "document_type": "korean_garment_work_order_and_quote",
+    "from_version": "v1",
+    "to_version": "v2",
+    "document_paths": [
+      "data/documents/FW26-COAT-001_tech_v2.pdf",
+      "data/documents/FW26-COAT-001_quote_v2.pdf"
+    ],
+    "expected_action": "NOTIFY_AND_REQUEST_APPROVAL",
+    "expected_alert": {
+      "send": true,
+      "severity": "BLOCKER",
+      "change_types": ["fit_measurement", "material_trim", "costing_yardage", "sample_schedule"],
+      "reasons": ["FIT_SPEC_CHANGED", "YARDAGE_CHANGED", "DELIVERY_DELAYED", "BUDGET_EXCEEDED"]
+    },
+    "baseline_form": "moamoang_garment_work_order",
+    "changed_fields": ["원단", "요척", "사이즈 스펙", "봉제 사양", "납기"]
+  }
+}

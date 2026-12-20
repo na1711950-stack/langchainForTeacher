@@ -1,0 +1,20 @@
+{
+  "run_id": "M3-EVT-M3-04-ACTIVE-DUP",
+  "event_id": "EVT-M3-04-ACTIVE-DUP",
+  "event_type": "grading_alert",
+  "student_id": "STU-M3-LOW-01",
+  "unit_code": "M3-U2",
+  "stage": "PRE_FILTER",
+  "llm_called": false,
+  "tool_calls": [],
+  "audit_reasoning": {
+    "why_intervened_or_silent": "가상학생 도윤 학생에게 M3-U2 보충 숙제가 이미 진행 중(PENDING)이어서 중복 출제하지 않습니다.",
+    "difficulty_rationale": "해당 없음 (사전 필터 차단)",
+    "control_status": "SILENT",
+    "hold_or_silent_reason": "ACTIVE_HOMEWORK_EXISTS"
+  },
+  "decision": "SILENT",
+  "reason_code": "ACTIVE_HOMEWORK_EXISTS",
+  "reason": "가상학생 도윤 학생에게 M3-U2 보충 숙제가 이미 진행 중(PENDING)이어서 중복 출제하지 않습니다.",
+  "timestamp": "2026-12-19T08:46:36.691850+00:00"
+}
