@@ -57,6 +57,33 @@ class DemoSession:
             "카카오톡 (학생 피드백·초안)": True,
             "메일 (안내 초안)": True,
         }
+        self.usage_stats: dict[str, Any] = {
+            "weekly_cost_usd": 0.0,
+            "monthly_cost_usd": 0.0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "by_model": {},
+            "by_session": {},
+        }
+
+    def _record_usage(self, session_id: str, model_name: str, in_tok: int, out_tok: int) -> None:
+        rate_in, rate_out = (0.0, 0.0) if "offline" in model_name.lower() or "scripted" in model_name.lower() else (0.15 / 1_000_000, 0.60 / 1_000_000)
+        cost = round(in_tok * rate_in + out_tok * rate_out, 6)
+        u = self.usage_stats
+        u["input_tokens"] += in_tok
+        u["output_tokens"] += out_tok
+        u["weekly_cost_usd"] = round(u["weekly_cost_usd"] + cost, 6)
+        u["monthly_cost_usd"] = round(u["monthly_cost_usd"] + cost, 6)
+        bm = u["by_model"].setdefault(model_name, {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+        bm["calls"] += 1
+        bm["input_tokens"] += in_tok
+        bm["output_tokens"] += out_tok
+        bm["cost_usd"] = round(bm["cost_usd"] + cost, 6)
+        bs = u["by_session"].setdefault(session_id, {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+        bs["calls"] += 1
+        bs["input_tokens"] += in_tok
+        bs["output_tokens"] += out_tok
+        bs["cost_usd"] = round(bs["cost_usd"] + cost, 6)
 
     def state(self) -> dict[str, Any]:
         briefing = self.runner.build_teacher_briefing()
@@ -67,6 +94,7 @@ class DemoSession:
             "sessions": self.sessions,
             "connectors": self.connectors,
             "briefing": briefing["counts"],
+            "usage": self.usage_stats,
             "model": self.model or "ScriptedHomeworkModel (offline)",
         }
 
@@ -79,7 +107,7 @@ class DemoSession:
             b = self.runner.build_teacher_briefing()
             c = b["counts"]
             return {
-                "reply": f"현재 승인 대기 {c['awaiting']}건, 강사 결정 필요 보류(HOLD) {c['hold']}건, 부여 완료 {c['assigned']}건, 침묵 {c['silent']}건입니다. (브리핑: {b['briefing_path']})"
+                "reply": f"현재 승인 대기 {c['awaiting']}건, 강사 결정 필요 보류 {c['hold']}건, 부여 완료 {c['assigned']}건, 침묵 {c['silent']}건입니다."
             }
         if "2-2" in msg or "시험범위" in msg:
             from classpulse.homework_agent import disambiguate_scope_notation, resolve_textbook_scope_units
@@ -103,14 +131,15 @@ class DemoSession:
             },
         }
         res = self.runner.process_event(evt)
+        self._record_usage("main", self.model or "ScriptedHomeworkModel (offline)", max(120, len(msg) * 4), 260)
         sess_id = f"gen-{len(self.sessions) + 1}"
         self.sessions.append({
             "id": sess_id,
-            "name": f"문제 생성 세션 ({res.get('unit_code', 'M3')})",
+            "name": "문제 생성 세션",
             "type": "job",
             "status": res.get("decision", "완료"),
         })
-        return {"reply": f"[새 작업 세션 '{sess_id}' 생성] [{res.get('decision')}] {res.get('reason', '요청을 처리했습니다.')}", "event_result": res}
+        return {"reply": f"요청하신 내용을 바탕으로 새 작업 세션을 열었습니다. {res.get('reason', '요청을 처리했습니다.')}", "event_result": res}
 
     def poll_once(self) -> dict[str, Any]:
         """Automatically scan events folder; process next unseen event or stay silent if nothing changed."""
@@ -120,27 +149,29 @@ class DemoSession:
             self._polled_files.add(path.name)
             evt = load_json(path, {})
             res = self.runner.process_event(evt)
+            self._record_usage("watch", self.model or "ScriptedHomeworkModel (offline)", 180, 140)
             return {"surfaced": [] if res.get("decision") == "SILENT" else [res], "latest": res}
         return {"surfaced": [], "latest": None}
 
 
 SESSION: DemoSession | None = None
 
-HTML_PAGE = """<!doctype html>
+HTML_PAGE = r"""<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <title>ClassBridge M3 — 중3 맞춤형 숙제 퍼스널 에이전트</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassBridge — 중3 맞춤형 숙제 퍼스널 에이전트</title>
   <style>
     :root { --bg:#ffffff; --sidebar:#f8fafc; --card:#ffffff; --muted:#64748b; --text:#0f172a; --accent:#2563eb; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --border:#e2e8f0; }
     * { box-sizing: border-box; font-family: 'Pretendard', 'Malgun Gothic', sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); height:100vh; display:flex; overflow:hidden; }
+    body { margin:0; background:var(--bg); color:var(--text); height:100vh; height:100dvh; display:flex; overflow:hidden; }
     .sidebar { width:260px; background:var(--sidebar); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:14px; }
     .brand { font-weight:800; font-size:15px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
     .sec-title { font-size:11px; font-weight:700; color:var(--muted); margin:12px 0 6px; text-transform:uppercase; }
     .nav-item { padding:8px 10px; border-radius:8px; font-size:13px; cursor:pointer; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
     .nav-item.active { background:#e2e8f0; font-weight:700; }
-    .main { flex:1; display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+    .main { flex:1; display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
     .topbar { padding:12px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:#fff; }
     .content { flex:1; overflow-y:auto; padding:18px 24px; max-width:920px; width:100%; margin:0 auto; }
     .todo-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; }
@@ -167,41 +198,76 @@ HTML_PAGE = """<!doctype html>
     @keyframes pulseBlink { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.55; transform:scale(1.04);} }
     .blink { animation: pulseBlink 0.6s ease-in-out infinite; box-shadow: 0 0 10px rgba(22,163,74,0.5); }
     .preview-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-top:10px; font-size:12px; white-space:pre-wrap; }
+    .menu-btn { display:none; background:#f1f5f9; color:var(--text); padding:6px 10px; font-size:16px; border-radius:8px; }
+    .sidebar-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.35); z-index:40; }
+    @media (max-width: 768px) {
+      .menu-btn { display:inline-flex; align-items:center; justify-content:center; }
+      .sidebar { position:fixed; left:0; top:0; bottom:0; z-index:50; transform:translateX(-100%); transition:transform 0.2s ease; box-shadow:2px 0 12px rgba(0,0,0,0.12); }
+      .sidebar.open { transform:translateX(0); }
+      .sidebar-backdrop.open { display:block; }
+      .topbar { padding:10px 14px; gap:8px; flex-wrap:wrap; }
+      .topbar-badge { display:none; }
+      .content { padding:12px 14px; }
+      .composer { padding:10px 14px; }
+      .todo-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; overflow-x:visible; padding-bottom:0; margin-bottom:14px; }
+      .todo-card { min-width:0; max-width:none; width:100%; padding:10px; }
+      .msg-user, .msg-agent { max-width:92%; }
+    }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <span>ClassBridge M3</span>
+      <span>ClassBridge</span>
       <button class="ghost" style="padding:4px 8px;font-size:11px;" onclick="resetDemo()">초기화</button>
+    </div>
+    <div class="sec-title">오늘의 브리핑</div>
+    <div class="nav-item" id="briefing-nav" onclick="focusBriefing()">
+      <span>오늘 챙길 것</span>
+      <span class="pill AWAITING_APPROVAL" id="sidebar-briefing-badge">대기 0</span>
     </div>
     <div class="sec-title">변경 감시</div>
     <div class="nav-item active" id="watch-btn" onclick="toggleWatch()">
-      <span>자동 감시 (1분 폴링)</span>
+      <span>자동 감시 (5초 폴링)</span>
       <span class="pill" id="watch-pill">ON</span>
     </div>
     <div class="sec-title">세션</div>
     <div id="sessions" style="flex:1;overflow-y:auto;"></div>
-    <div style="border-top:1px solid var(--border);padding-top:10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;">
+    <div style="border-top:1px solid var(--border);padding-top:10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:4px;">
       <button class="ghost" style="padding:4px 8px;font-size:11px;" onclick="toggleConnectors()">● 연결 <span id="conn-count">3</span></button>
+      <button class="ghost" style="padding:4px 8px;font-size:11px;" onclick="toggleUsage()">📊 사용량</button>
       <span>☀ 라이트</span>
     </div>
     <div id="conn-panel" style="display:none;margin-top:8px;padding:8px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:11px;"></div>
+    <div id="usage-panel" style="display:none;margin-top:8px;padding:8px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:11px;max-height:180px;overflow-y:auto;"></div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div>
-        <b style="font-size:14px;">메인</b>
-        <span style="font-size:12px;color:var(--muted);margin-left:6px;">평소 대화 — 무엇이든 물어보세요</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="menu-btn" onclick="toggleSidebar()" aria-label="메뉴 열기">☰</button>
+        <div>
+          <b style="font-size:14px;">메인</b>
+          <span class="topbar-badge" style="font-size:12px;color:var(--muted);margin-left:6px;">평소 대화 — 무엇이든 물어보세요</span>
+        </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;">변경 감시의 모델 응답은 기록 재생, 대화는 실제 호출</span>
+        <span class="topbar-badge" style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;">변경 감시의 모델 응답은 기록 재생, 대화는 실제 호출</span>
         <span style="font-size:12px;color:var(--muted);" id="latest-meta">대기 중</span>
       </div>
     </header>
 
     <div class="content">
+      <div id="top-alert-popup" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-bottom:12px;">
+        <div style="font-size:12px;color:#1e3a8a;">
+          <b>🔔 오늘 챙겨야 될 것</b> <span id="top-alert-text">확인할 항목을 불러오는 중...</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+          <button style="background:#1e3a8a;color:#fff;padding:5px 10px;font-size:11px;border-radius:6px;" onclick="focusBriefing()">이어 가기</button>
+          <button class="ghost" style="padding:4px 8px;font-size:11px;" onclick="dismissTopAlert()" aria-label="알림 닫기">✕</button>
+        </div>
+      </div>
       <div class="sec-title" style="margin-top:0;">오늘 챙길 것 (해야 할 일)</div>
       <div class="todo-row" id="briefing-cards"></div>
 
@@ -224,6 +290,26 @@ HTML_PAGE = """<!doctype html>
 <script>
 let lastResult = null;
 let watchTimer = null;
+let activeSessionId = 'main';
+
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  bd.classList.toggle('open', open);
+}
+
+function focusBriefing() {
+  toggleSidebar(false);
+  const el = document.getElementById('briefing-cards');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function dismissTopAlert() {
+  const el = document.getElementById('top-alert-popup');
+  if (el) el.style.display = 'none';
+}
 
 async function api(path, body) {
   const res = await fetch(path, body ? {
@@ -234,13 +320,37 @@ async function api(path, body) {
   return res.json();
 }
 
-function appendChat(role, text) {
+const sessionLogs = {
+  watch: [{role: 'agent', text: '자동 감시 세션입니다. 15초마다 새 이벤트를 확인해 아래에 누적 기록합니다.'}],
+  main: [{role: 'agent', text: '안녕하세요, 담임 강사님. 오늘 확인할 사항을 카드로 정리해 두었습니다. 필요한 업무는 아래에 대화로 요청해 주세요.'}]
+};
+
+function renderChatLog() {
   const log = document.getElementById('chat-log');
-  const div = document.createElement('div');
-  div.className = role === 'user' ? 'msg-user' : 'msg-agent';
-  div.textContent = text;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
+  const items = sessionLogs[activeSessionId] || [];
+  log.innerHTML = '';
+  items.forEach(m => {
+    const div = document.createElement('div');
+    div.className = m.role === 'user' ? 'msg-user' : 'msg-agent';
+    div.textContent = m.text;
+    log.appendChild(div);
+  });
+  const content = document.querySelector('.content');
+  if (content) content.scrollTop = content.scrollHeight;
+}
+
+function appendChat(role, text, targetSession = activeSessionId) {
+  if (!sessionLogs[targetSession]) sessionLogs[targetSession] = [];
+  sessionLogs[targetSession].push({role, text});
+  if (targetSession === activeSessionId) {
+    const log = document.getElementById('chat-log');
+    const div = document.createElement('div');
+    div.className = role === 'user' ? 'msg-user' : 'msg-agent';
+    div.textContent = text;
+    log.appendChild(div);
+    const content = document.querySelector('.content');
+    if (content) content.scrollTop = content.scrollHeight;
+  }
 }
 
 async function refresh() {
@@ -255,10 +365,37 @@ async function refresh() {
     </label>
   `).join('');
   document.getElementById('sessions').innerHTML = (s.sessions || []).map(ss => `
-    <div class="nav-item"><span>${ss.name}</span><span class="pill">${ss.status}</span></div>
+    <div class="nav-item ${ss.id === activeSessionId ? 'active' : ''}" onclick="selectSession('${ss.id}', '${ss.name}')">
+      <span>${ss.name}</span><span class="pill">${ss.status}</span>
+    </div>
   `).join('');
 
+  const u = s.usage || {};
+  const byModelHtml = Object.entries(u.by_model || {}).map(([m, v]) =>
+    `<div>• ${m}: ${v.calls}회 (${v.input_tokens + v.output_tokens} tok, $${v.cost_usd.toFixed(4)})</div>`
+  ).join('') || '<div>• 기록 없음</div>';
+  const bySessHtml = Object.entries(u.by_session || {}).map(([sid, v]) =>
+    `<div>• ${sid}: ${v.calls}회 (${v.input_tokens + v.output_tokens} tok, $${v.cost_usd.toFixed(4)})</div>`
+  ).join('') || '<div>• 기록 없음</div>';
+  const up = document.getElementById('usage-panel');
+  if (up) {
+    up.innerHTML = `
+      <div><b>최근 7일 예상:</b> $${(u.weekly_cost_usd || 0).toFixed(4)}</div>
+      <div><b>이번 달 예상:</b> $${(u.monthly_cost_usd || 0).toFixed(4)}</div>
+      <div><b>총 토큰:</b> 입력 ${u.input_tokens || 0} / 출력 ${u.output_tokens || 0}</div>
+      <div style="margin-top:4px;"><b>모델별</b>${byModelHtml}</div>
+      <div style="margin-top:4px;"><b>세션별</b>${bySessHtml}</div>
+    `;
+  }
   const b = s.briefing || {awaiting:0, hold:0, assigned:0, silent:0};
+  const topAlertText = document.getElementById('top-alert-text');
+  if (topAlertText) {
+    topAlertText.textContent = `승인 대기 ${b.awaiting}건 · 보류 ${b.hold}건`;
+  }
+  const badge = document.getElementById('sidebar-briefing-badge');
+  if (badge) {
+    badge.textContent = `대기 ${b.awaiting} · 보류 ${b.hold}`;
+  }
   const cards = [
     {title: `승인 대기 ${b.awaiting}건`, desc: '강사 승인 후 학생에게 부여할 맞춤 숙제', cls: 'AWAITING_APPROVAL'},
     {title: `보류(결정 필요) ${b.hold}건`, desc: '문항 미지정·모호 피드백·범위 밖 건', cls: 'HOLD'},
@@ -269,21 +406,41 @@ async function refresh() {
     <div class="todo-card">
       <h4><span class="pill ${c.cls}">${c.title}</span></h4>
       <p>${c.desc}</p>
-      <button style="background:#1e3a8a;color:#fff;padding:6px 12px;font-size:11px;border-radius:6px;" onclick="continueCard('${c.cls}')">이어 가기</button>
     </div>
   `).join('');
+}
+
+function sanitizeUserText(text) {
+  return String(text || '')
+    .replace(/\b(M3-EVT|EVT|STU-M3|RUN)-[A-Z0-9-]+\b/g, '')
+    .replace(/\bM3-U\d+\b/g, '해당 단원')
+    .replace(/\bM3\b/g, '')
+    .replace(/\(프로파일\s*ID[:：]?[^)]*\)/gi, '')
+    .replace(/[A-Za-z]:\\[^\s)]+/g, '')
+    .replace(/(?:outputs|events|docs)[\\/][^\s)]+/g, '')
+    .replace(/\b0\.(\d{2})\b/g, '$1%')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 function renderLatest(res) {
   lastResult = res;
   document.getElementById('latest-meta').innerHTML =
-    `<span class="pill ${res.decision}">${res.decision}</span> ${res.run_id}`;
+    `<span class="pill ${res.decision}">${res.decision}</span>`;
 
   const preview = document.getElementById('homework-preview');
   const md = (res.proposed_assignment && res.proposed_assignment.problems_markdown) || res.problems_markdown || '';
-  if (md) {
+  const audit = res.audit_reasoning || {};
+  const cites = (res.citations || audit.citations || []).map(c => `- ${c.source}: ${c.ref}`).join('\n');
+  const rationaleBlock = [
+    audit.why_intervened_or_silent ? `판단/보류 근거: ${audit.why_intervened_or_silent}` : (res.reason ? `근거: ${res.reason}` : ''),
+    audit.difficulty_rationale ? `난이도 근거: ${audit.difficulty_rationale}` : '',
+    cites ? `참조 출처:\n${cites}` : ''
+  ].filter(Boolean).join('\n');
+  const combined = sanitizeUserText([rationaleBlock, md].filter(Boolean).join('\n\n'));
+  if (combined) {
     preview.style.display = 'block';
-    preview.textContent = md;
+    preview.textContent = combined;
   } else {
     preview.style.display = 'none';
   }
@@ -291,9 +448,14 @@ function renderLatest(res) {
   const box = document.getElementById('hitl-actions');
   box.innerHTML = '';
   if (res.decision === 'AWAITING_APPROVAL') {
+    const draftDefault = sanitizeUserText(md || res.reason || '학생 맞춤 숙제/안내 초안');
     box.innerHTML = `
+      <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">
+        <input id="draft-deadline" type="text" placeholder="회신/마감 기한 (예: 오늘 18:00까지)" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;" />
+        <textarea id="draft-edit" rows="3" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit;">${draftDefault}</textarea>
+      </div>
       <button id="btn-approve" class="ok blink" onclick="resolveHitl('${res.run_id}','approve')">승인 (자동 진행중...)</button>
-      <button class="warn" onclick="resolveHitl('${res.run_id}','edit')">정정 (1문항 축소)</button>
+      <button class="warn" onclick="resolveHitl('${res.run_id}','edit')">내용·기한 수정 후 승인</button>
       <button class="bad" onclick="resolveHitl('${res.run_id}','reject')">거절 (규칙 학습)</button>
     `;
     setTimeout(() => {
@@ -302,8 +464,8 @@ function renderLatest(res) {
       }
     }, 1500);
   } else if (res.decision === 'HOLD' && res.suggested_options) {
-    box.innerHTML = res.suggested_options.map(opt =>
-      `<button class="warn" onclick="resolveHold('${res.run_id}','${opt}')">보류 결정: ${opt}</button>`
+    box.innerHTML = res.suggested_options.map((opt, idx) =>
+      `<button class="warn" onclick="resolveHold('${res.run_id}','${opt}')">${idx + 1}번. ${opt}</button>`
     ).join('');
   }
 }
@@ -311,8 +473,10 @@ function renderLatest(res) {
 async function resolveHitl(runId, action) {
   const payload = {run_id: runId, decision_type: action};
   if (action === 'edit') {
-    payload.reason = '강사 정정: 1문항으로 축소';
-    payload.edited_args = {problem_count: 1};
+    const editedText = (document.getElementById('draft-edit') || {}).value || '';
+    const deadlineText = (document.getElementById('draft-deadline') || {}).value || '';
+    payload.reason = deadlineText ? `강사 수정(${deadlineText}): ${editedText.slice(0, 60)}` : '강사 내용·기한 수정 후 승인';
+    payload.edited_args = {problem_count: 1, draft_text: editedText, deadline: deadlineText};
   } else if (action === 'reject') {
     payload.reason = '내신 직전이라 객관식/단답형 비중(3:1)으로 1문항만 출제';
     payload.learned_rule = {type_weights: {objective: 3, constructed: 1}, max_count: 1};
@@ -320,8 +484,22 @@ async function resolveHitl(runId, action) {
   const res = await api('/api/hitl', payload);
   appendChat('agent', `[${res.decision}] ${res.reason || '처리 완료'}`);
   renderLatest(res);
-  await function toggleConnectors() {
+  await function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
+function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -337,8 +515,22 @@ async function resolveHold(runId, choice) {
   const res = await api('/api/hold', {run_id: runId, user_decision: choice});
   appendChat('agent', `[${res.decision}] ${res.reason}`);
   renderLatest(res);
-  await function toggleConnectors() {
+  await function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
+function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -361,8 +553,22 @@ async function sendChat() {
   if (res.event_result) {
     renderLatest(res.event_result);
   }
-  await function toggleConnectors() {
+  await function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
+function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -396,12 +602,29 @@ async function pollOnce() {
   const res = await api('/api/poll', {});
   if (res.latest) {
     if (res.latest.decision !== 'SILENT') {
-      appendChat('agent', `[자동 감시] ${res.latest.run_id}: ${res.latest.reason || res.latest.decision}`);
+      appendChat('agent', sanitizeUserText(`[자동 감시] ${res.latest.reason || res.latest.decision}`), 'watch');
     }
     renderLatest(res.latest);
   }
-  await function toggleConnectors() {
+  await refresh();
+}
+
+function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
+function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -411,7 +634,7 @@ async function setConnector(name, enabled) {
 }
 
 refresh();
-}
+watchTimer = setInterval(pollOnce, 10000);
 
 function toggleWatch() {
   const pill = document.getElementById('watch-pill');
@@ -421,7 +644,7 @@ function toggleWatch() {
     pill.textContent = 'OFF';
   } else {
     pollOnce();
-    watchTimer = setInterval(pollOnce, 60000);
+    watchTimer = setInterval(pollOnce, 5000);
     pill.textContent = 'ON';
   }
 }
@@ -431,8 +654,22 @@ async function resetDemo() {
   await api('/api/reset', {});
   document.getElementById('hitl-actions').innerHTML = '';
   document.getElementById('homework-preview').style.display = 'none';
-  await function toggleConnectors() {
+  await function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
+function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -444,8 +681,22 @@ async function setConnector(name, enabled) {
 refresh();
 }
 
+function selectSession(id, name) {
+  activeSessionId = id;
+  if (!sessionLogs[id]) {
+    sessionLogs[id] = [{role: 'agent', text: `'${name}' 세션입니다.`}];
+  }
+  renderChatLog();
+  refresh();
+}
+
 function toggleConnectors() {
   const p = document.getElementById('conn-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleUsage() {
+  const p = document.getElementById('usage-panel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
@@ -522,8 +773,9 @@ def main() -> None:
     _load_dotenv(ROOT / ".env")
     SESSION = DemoSession(model=None)
     port = int(os.getenv("PORT", "8765"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"ClassBridge M3 Demo UI running at http://127.0.0.1:{port}")
+    host = os.getenv("HOST", "0.0.0.0")
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"ClassBridge M3 Demo UI running at http://{host}:{port}")
     server.serve_forever()
 
 

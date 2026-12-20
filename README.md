@@ -49,6 +49,19 @@
 - `outputs/`: 연습 세트, 카카오 알림 초안, 교사용 요약, 승인·발송 로그
 - `tests/`: 미학습 단원, 반복 오답, 중복 알림, 승인 시나리오
 
+## 빠른 시작 (설치 및 실행)
+
+```bash
+git clone https://github.com/na1711950-stack/langchainForTeacher.git
+cd langchainForTeacher
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3분 시연용 로컬 웹 대시보드 실행
+python scripts/web_demo.py
+```
+
 ## 현재 로컬 재생
 
 ```text
