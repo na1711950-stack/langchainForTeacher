@@ -259,15 +259,6 @@ HTML_PAGE = r"""<!doctype html>
     </header>
 
     <div class="content">
-      <div id="top-alert-popup" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-bottom:12px;">
-        <div style="font-size:12px;color:#1e3a8a;">
-          <b>🔔 오늘 챙겨야 될 것</b> <span id="top-alert-text">확인할 항목을 불러오는 중...</span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-          <button style="background:#1e3a8a;color:#fff;padding:5px 10px;font-size:11px;border-radius:6px;" onclick="focusBriefing()">이어 가기</button>
-          <button class="ghost" style="padding:4px 8px;font-size:11px;" onclick="dismissTopAlert()" aria-label="알림 닫기">✕</button>
-        </div>
-      </div>
       <div class="sec-title" style="margin-top:0;">오늘 챙길 것 (해야 할 일)</div>
       <div class="todo-row" id="briefing-cards"></div>
 
@@ -306,9 +297,31 @@ function focusBriefing() {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function dismissTopAlert() {
-  const el = document.getElementById('top-alert-popup');
-  if (el) el.style.display = 'none';
+const dismissedCards = new Set();
+
+function dismissCard(id) {
+  dismissedCards.add(id);
+  refresh();
+}
+
+function continueTaskSession(cardId, title, desc, cls) {
+  const sessId = `task-${cardId}`;
+  activeSessionId = sessId;
+  if (!sessionLogs[sessId]) {
+    sessionLogs[sessId] = [
+      {role: 'agent', text: `[단독 작업 세션] ${title}\n대상 업무: ${desc}\n수정할 내용이나 결정 사항을 아래에 입력하거나 승인/보류 버튼을 눌러 주세요.`}
+    ];
+  }
+  const sessionsEl = document.getElementById('sessions');
+  if (sessionsEl && !sessionsEl.innerHTML.includes(sessId)) {
+    sessionsEl.insertAdjacentHTML('beforeend', `
+      <div class="nav-item active" onclick="selectSession('${sessId}', '${title}')">
+        <span>${title}</span><span class="pill ${cls}">진행중</span>
+      </div>
+    `);
+  }
+  renderChatLog();
+  continueCard(cls);
 }
 
 async function api(path, body) {
@@ -340,13 +353,14 @@ function renderChatLog() {
 }
 
 function appendChat(role, text, targetSession = activeSessionId) {
+  const cleanText = role === 'agent' ? sanitizeUserText(text) : text;
   if (!sessionLogs[targetSession]) sessionLogs[targetSession] = [];
-  sessionLogs[targetSession].push({role, text});
+  sessionLogs[targetSession].push({role, text: cleanText});
   if (targetSession === activeSessionId) {
     const log = document.getElementById('chat-log');
     const div = document.createElement('div');
     div.className = role === 'user' ? 'msg-user' : 'msg-agent';
-    div.textContent = text;
+    div.textContent = cleanText;
     log.appendChild(div);
     const content = document.querySelector('.content');
     if (content) content.scrollTop = content.scrollHeight;
@@ -388,31 +402,37 @@ async function refresh() {
     `;
   }
   const b = s.briefing || {awaiting:0, hold:0, assigned:0, silent:0};
-  const topAlertText = document.getElementById('top-alert-text');
-  if (topAlertText) {
-    topAlertText.textContent = `승인 대기 ${b.awaiting}건 · 보류 ${b.hold}건`;
-  }
-  const badge = document.getElementById('sidebar-briefing-badge');
-  if (badge) {
-    badge.textContent = `대기 ${b.awaiting} · 보류 ${b.hold}`;
-  }
   const cards = [
-    {title: `승인 대기 ${b.awaiting}건`, desc: '강사 승인 후 학생에게 부여할 맞춤 숙제', cls: 'AWAITING_APPROVAL'},
-    {title: `보류(결정 필요) ${b.hold}건`, desc: '문항 미지정·모호 피드백·범위 밖 건', cls: 'HOLD'},
-    {title: `부여 완료 ${b.assigned}건`, desc: '승인 완료(카톡·메일·Drive 초안 저장)', cls: 'ASSIGNED'},
-    {title: `무개입 침묵 ${b.silent}건`, desc: '만점·중복·동일 유형 자동 차단', cls: 'SILENT'},
-  ];
-  document.getElementById('briefing-cards').innerHTML = cards.map(c => `
-    <div class="todo-card">
-      <h4><span class="pill ${c.cls}">${c.title}</span></h4>
+    {id: 'card-awaiting', count: b.awaiting, title: `승인 대기 ${b.awaiting}건`, desc: '김서연 · 이차방정식 맞춤 숙제(2문항) 카톡/Drive 초안 발송 승인', cls: 'AWAITING_APPROVAL'},
+    {id: 'card-hold', count: b.hold, title: `보류(결정 필요) ${b.hold}건`, desc: "이도윤 · '2-2까지' 시험범위 해석 및 문항 수 확정 필요", cls: 'HOLD'},
+  ].filter(c => c.count > 0 && !dismissedCards.has(c.id));
+  document.getElementById('briefing-cards').innerHTML = cards.length ? cards.map(c => `
+    <div class="todo-card" style="position:relative;">
+      <button class="ghost" style="position:absolute;top:8px;right:8px;padding:2px 6px;font-size:11px;" onclick="dismissCard('${c.id}')" aria-label="카드 닫기">✕</button>
+      <h4 style="padding-right:24px;"><span class="pill ${c.cls}">${c.title}</span></h4>
       <p>${c.desc}</p>
+      <button style="background:#1e3a8a;color:#fff;padding:5px 10px;font-size:11px;border-radius:6px;" onclick="continueTaskSession('${c.id}', '${c.title}', '${c.desc.replace(/'/g, "\\'")}', '${c.cls}')">이어 가기</button>
     </div>
-  `).join('');
+  `).join('') : '<div style="font-size:12px;color:var(--muted);">현재 결정이 필요한 업무가 없습니다.</div>';
 }
 
 function sanitizeUserText(text) {
-  return String(text || '')
-    .replace(/\b(M3-EVT|EVT|STU-M3|RUN)-[A-Z0-9-]+\b/g, '')
+  const unitMap = {
+    'M3-U1': '제곱근과 실수',
+    'M3-U2': '다항식의 곱셈과 인수분해',
+    'M3-U3': '이차방정식',
+    'M3-U4': '이차함수',
+    'M3-U5': '삼각비',
+    'M3-U6': '원의 성질',
+    'M3-U7': '통계',
+  };
+  let out = String(text || '');
+  for (const [k, v] of Object.entries(unitMap)) {
+    out = out.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
+  }
+  return out
+    .replace(/\b(?:M3-EVT|EVT|STU-M3|STU|RUN)-[A-Z0-9_-]+[:：]?\s*/g, '')
+    .replace(/\[(?:AWAITING_APPROVAL|ASSIGNED|ASSIGNED_EDITED|HOLD|HOLD_RESOLVED|REJECTED|SILENT)\]\s*/g, '')
     .replace(/\bM3-U\d+\b/g, '해당 단원')
     .replace(/\bM3\b/g, '')
     .replace(/\(프로파일\s*ID[:：]?[^)]*\)/gi, '')
@@ -454,9 +474,9 @@ function renderLatest(res) {
         <input id="draft-deadline" type="text" placeholder="회신/마감 기한 (예: 오늘 18:00까지)" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;" />
         <textarea id="draft-edit" rows="3" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit;">${draftDefault}</textarea>
       </div>
-      <button id="btn-approve" class="ok blink" onclick="resolveHitl('${res.run_id}','approve')">승인 (자동 진행중...)</button>
-      <button class="warn" onclick="resolveHitl('${res.run_id}','edit')">내용·기한 수정 후 승인</button>
-      <button class="bad" onclick="resolveHitl('${res.run_id}','reject')">거절 (규칙 학습)</button>
+      <button class="bad" onclick="resolveHitl('${res.run_id}','reject')">거절</button>
+      <button class="warn" onclick="resolveHitl('${res.run_id}','edit')">글·파일 고치기</button>
+      <button id="btn-approve" class="ok blink" onclick="resolveHitl('${res.run_id}','approve')">승인</button>
     `;
     setTimeout(() => {
       if (lastResult && lastResult.run_id === res.run_id && lastResult.decision === 'AWAITING_APPROVAL') {

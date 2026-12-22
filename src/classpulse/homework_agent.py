@@ -754,7 +754,7 @@ class ScriptedHomeworkModel(BaseChatModel):
                 final = {
                     "decision": "HOLD",
                     "reason_code": "PENDING_HOMEWORK_FEEDBACK_CONFLICT",
-                    "reason": f"[AI 보류 사유] {student['alias']} 학생에게 {unit_code} 진행 중(PENDING) 숙제가 이미 있어 난이도 교체 여부를 임의 결정하지 않고 보류합니다. 강사님이 교체/유지를 결정해 주세요.",
+                    "reason": f"[AI 보류 사유] {student['alias']} 학생에게 {unit_code} 진행 중 숙제가 이미 있습니다. 특수한 경우가 아니면 매주 테스트 후 다음 주 숙제를 갱신하는 주간 일정을 권장하며, 즉시 교체/유지 여부를 강사님이 결정해 주세요.",
                     "difficulty_rationale": f"진행 중 숙제({unit_code})와 난이도 피드백({feedback}) 충돌",
                     "control_status": "HOLD_AWAITING_USER_DECISION",
                     "suggested_options": ["기존 PENDING 숙제 유지", "기존 숙제 취소 후 난이도 하향 재출제"],
